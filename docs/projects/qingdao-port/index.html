@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0a2739"><link rel="icon" href="data:,"><meta name="description" content="青岛港前湾港池、临港城区与自动化码头三维互动导览，包含岸桥交接演示和实景对照。"><title>青岛港 · 前湾港区三维漫游</title>
+<meta name="theme-color" content="#0a2739"><link rel="icon" href="data:,"><meta name="description" content="青岛港前湾港池、临港城区与自动化码头三维互动导览，包含港区微气象空间仿真、岸桥交接演示和实景对照。"><title>青岛港 · 前湾港区三维漫游</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;overflow:hidden;user-select:none;overscroll-behavior:none;background:#abcfdc;color:#102f45;font:14px/1.5 "Microsoft YaHei UI","PingFang SC",Arial,sans-serif;--gap:clamp(16px,2.2vw,36px);--bottom:calc(36px + env(safe-area-inset-bottom))}canvas,#shade,#load{position:fixed;inset:0;width:100%;height:100%}#view{cursor:grab;touch-action:none}#view:active{cursor:grabbing}#shade{background:linear-gradient(transparent 69%,rgba(4,24,39,.26));pointer-events:none}button{color:inherit;font:inherit;font-weight:600;cursor:pointer;background:none;border:0;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:none;padding:0;border-radius:12px;transition:background .14s}button:focus-visible{outline:3px solid #43c7ff}i,svg{display:block}i svg{width:21px;height:21px}.glass,.paper,#port{box-shadow:0 5px 24px #01263720,0 1px 4px #02244012;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.glass{background:rgba(8,32,51,.74);border:1px solid #ffffff4a;color:#fff}.paper,#port{background:#fffffff2;border:1px solid #fff;color:#102c43}header{position:fixed;left:var(--gap);right:var(--gap);top:calc(var(--gap) + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}header>*{pointer-events:auto}#port{padding:10px 16px 10px 11px;gap:13px;border-radius:20px}.name{text-align:left}.name b{font-size:21px;line-height:1.3;letter-spacing:.075em}.name small{display:block;font-size:12px;color:#49647b;font-weight:500;margin-top:2px}#port i{margin-left:8px}#port i svg{width:17px}#ports{border-radius:17px;padding:6px;margin-top:8px}#ports button{padding:12px;width:100%;justify-content:space-between}#ports button.active{background:#e3f2ff;color:#005fcf}#tools,.cap{display:flex;align-items:center}#tools{padding:4px;border-radius:16px}#tools button,.cap button{min-width:42px;height:40px}#info{padding:0 12px}#compass{position:fixed;right:calc(var(--gap) + 1px);top:calc(var(--gap) + 70px + env(safe-area-inset-top));width:58px;height:58px;border-radius:50%;background:#08304e70;box-shadow:0 1px 6px #133b5922;border:1px solid #fff9;pointer-events:none;color:white}#needle{height:100%;display:grid;place-items:center}#needle b{position:absolute;top:-1px;font-size:10px}#needle svg{width:33px}
 #pad,#height,#spots,#tip{position:fixed;bottom:var(--bottom)}#pad{left:var(--gap);border-radius:50%;width:158px;aspect-ratio:1;touch-action:none;background:radial-gradient(circle,#102936b8,#0d2d44a8)}#pad button{width:35%;height:35%;position:absolute;border-radius:50%}#pad i svg{width:28px;height:28px;stroke-width:2.3}#pad [data-key=w]{top:1%;left:32.5%}#pad [data-key=s]{bottom:1%;left:32.5%}#pad [data-key=a]{left:1%;top:32.5%}#pad [data-key=d]{right:1%;top:32.5%}.dot{position:absolute;inset:42%;border:1px solid #fff5;background:#ffffff2e;border-radius:50%}#height{right:var(--gap);border-radius:26px;display:grid;justify-items:center;padding:5px;width:56px}#height button{width:44px;height:44px;border-radius:50%}output{line-height:31px;white-space:nowrap;font:bold 12px/30px Arial;font-variant-numeric:tabular-nums}
 #spots,#tip{left:50%;transform:translateX(-50%);display:flex;gap:4px;white-space:nowrap}#spots{padding:6px;border-radius:22px}#spots button{border-radius:16px;padding:0 clamp(13px,1.4vw,24px);height:46px;font-size:14px}#spots button.active{background:white;color:#085eba;box-shadow:0 2px 6px #00213422}#tip{bottom:calc(var(--bottom) + 76px);font-size:13px;align-items:center;gap:8px;padding:8px 16px;border-radius:24px;pointer-events:none;transition:opacity .45s}#tip.hide{opacity:0}#tip i svg{width:16px;height:16px}footer{position:fixed;bottom:calc(7px + env(safe-area-inset-bottom));right:var(--gap);font:11px Arial;color:#fff;text-shadow:0 1px 3px #002538}footer a{color:inherit;text-decoration:none}#load{background:#e9f5fa;display:grid;place-items:center;z-index:5;font-size:16px}
@@ -13,9 +13,10 @@ dialog.paper{border-radius:24px;width:min(92vw,480px);max-height:82dvh;padding:0
 @media(orientation:landscape) and (max-width:700px){#tip{display:none}#spots{left:54%}#spots button{min-width:42px}#pad{width:112px}}
 
 [hidden]{display:none!important}
-#compare{padding:0 12px;color:#0864ba}
+#meteoBtn,#compare{padding:0 11px;color:#0864ba}
+#meteoBtn.on{background:#e3f2ff;color:#005bbf}
 body.split{background:#0b2130}
-body.split :is(header,#shade,#pad,#height,#spots,#tip,#compass){display:none}
+body.split :is(header,#shade,#pad,#height,#spots,#tip,#compass,#meteo){display:none}
 body.split #view{inset:auto;left:calc(50% + 3px);top:50%;transform:translateY(-50%)}
 #duo{position:fixed;inset:0;pointer-events:none;color:white}
 #compareTop,#credits{display:flex;position:absolute;align-items:center;justify-content:space-between;left:3%;right:3%;gap:12px;pointer-events:auto}
@@ -31,12 +32,14 @@ body.split #view{inset:auto;left:calc(50% + 3px);top:50%;transform:translateY(-5
 #credits{bottom:max(32px,calc(21px + env(safe-area-inset-bottom)));font-size:13px}
 #presets{display:flex;gap:8px}#byline{text-align:center;color:#c7d9e5;line-height:1.8}#byline a,#photoStatus a{color:#9edbff}#photoStatus{padding:14% 7% 0}
 #duo i svg{width:16px;height:16px}
-@media(max-width:810px),(max-height:540px){#compare span{display:none}#compare{padding:0}#duo button{padding:8px;font-size:12px}#credits{gap:4px}#byline{font-size:11px}#compareTop b{font-size:15px}#duo strong{font-size:11px;top:6px;left:6px;padding:3px 7px}#compareTop{top:calc(6px + env(safe-area-inset-top))}}
+@media(max-width:810px),(max-height:540px){#meteoBtn span,#compare span{display:none}#meteoBtn,#compare{padding:0}#duo button{padding:8px;font-size:12px}#credits{gap:4px}#byline{font-size:11px}#compareTop b{font-size:15px}#duo strong{font-size:11px;top:6px;left:6px;padding:3px 7px}#compareTop{top:calc(6px + env(safe-area-inset-top))}}
 @media(orientation:portrait){#duo #real,#duo #virtual{left:0;right:auto;top:auto;width:100%;transform:none}#duo #real{bottom:calc(50% + 28px)}#duo #virtual,body.split #view{left:0;top:calc(50% - 22px);transform:none}#credits{justify-content:space-between;flex-wrap:wrap}#byline{order:3;width:100%}#compareTop{top:calc(10px + env(safe-area-inset-top))}}
-@media(max-width:377px){#port{gap:4px;padding:6px}#port .brand{width:29px}#tools button{min-width:32px}body{--gap:9px}}
+@media(max-width:430px){#tools button{min-width:31px}#port .brand{width:31px;height:31px}#port{gap:6px;padding:6px 8px}}
+@media(max-width:377px){#port{gap:4px;padding:6px}#port .brand{width:25px;height:25px}#tools button{min-width:29px}#tools i svg{width:17px}body{--gap:9px}}
+@media(max-width:364px){#port .brand{display:none}#tools button{min-width:28px}}
 @media(max-width:340px){#port .brand{display:none}#duo button{padding:6px}#presets{gap:3px}}
 #spots button.active{transition:none}
-@media(orientation:portrait) and (max-width:385px){#tools button{min-width:32px}#port{gap:5px}}
+@media(orientation:portrait) and (max-width:385px){#tools button{min-width:29px}#port{gap:5px}}
 @media(orientation:portrait) and (max-width:357px){#port .brand{display:none}}
 @media (max-height:410px) and (orientation:landscape){#credits{bottom:18px}#byline{font-size:10px;line-height:1.4}}
 @media(max-width:1050px) and (min-width:811px){#spots button{padding:0 10px;gap:4px}}
@@ -48,7 +51,7 @@ body.split #view{inset:auto;left:calc(50% + 3px);top:50%;transform:translateY(-5
 #bay{background:#0069d9;color:#fff;padding:13px 15px;border-radius:16px;box-shadow:0 3px 12px #00275340}
 #bay:hover{background:#0058ba}
 #ports{position:absolute;top:100%;left:0;width:min(328px,93vw);max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain;padding:9px;touch-action:pan-y}
-header{z-index:2}
+header{z-index:3}
 #chart{position:static;width:100%;height:auto;border-radius:10px;cursor:crosshair}
 #locations{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:5px}
 #ports button{padding:10px 8px;gap:5px;justify-content:flex-start;touch-action:pan-y;font-size:13px}
@@ -56,6 +59,55 @@ header{z-index:2}
 @media(max-width:810px),(max-height:540px){#bay{padding:9px 11px;border-radius:13px;gap:5px;font-size:12px}#bay svg{width:16px}#switcher{gap:6px}#ports{max-height:calc(100dvh - 94px)}}
 @media(max-width:470px){#bay{position:absolute;top:calc(100% + 9px);left:0}#ports{z-index:1}#switcher:has(#ports:not([hidden])) #bay{visibility:hidden}}
 @media(max-height:450px){#chart{display:none}#ports button{padding:6px}}
+
+#meteo{position:fixed;left:var(--gap);top:calc(var(--gap) + 72px + env(safe-area-inset-top));z-index:1;width:min(314px,calc(100vw - 2*var(--gap)));max-height:calc(100dvh - var(--gap) - var(--bottom) - 180px);padding:10px 12px;border-radius:18px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;font-size:12px;line-height:1.35;scrollbar-width:thin;scrollbar-color:#ffffff45 transparent;transition:opacity .18s}
+body:has(#ports:not([hidden])) #meteo{opacity:0;pointer-events:none}
+#meteo button{touch-action:pan-y}
+#meteo output{font:600 11px/1.3 Arial,sans-serif;text-align:right;color:#9ee3ff;line-height:1.3}
+.m-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#meteoExpand{padding:2px 4px;gap:6px;font-size:13px;color:#fff;justify-content:flex-start;min-width:0}
+#meteoExpand i svg{width:17px;height:17px;color:#62dcff}
+#mBrief{display:none;font-size:12px;color:#c7ecff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#mBadge{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-left:auto}
+#mBadge.ok{background:#10b98138;color:#7bf5c7;border:1px solid #34d39966}
+#mBadge.warn{background:#f59e0b38;color:#fde08d;border:1px solid #fbbf2466}
+#mBadge.danger{background:#ef444442;color:#ffb4b4;border:1px solid #f8717177}
+#meteoFold{width:26px;height:26px;border-radius:50%;background:#ffffff17;flex-shrink:0}
+#meteoFold i svg{width:15px;height:15px;transition:transform .16s}
+#meteo.mini{width:auto;max-width:calc(100vw - 92px);padding:5px 8px 5px 10px;border-radius:999px;overflow:hidden}
+#meteo.mini #meteoBody{display:none}
+#meteo.mini #mBrief{display:inline}
+#meteo.mini #meteoExpand b{display:none}
+#meteo.mini #meteoFold i svg{transform:rotate(180deg)}
+#meteoBody{display:grid;gap:8px;margin-top:8px}
+#meteoBody>*,.m-probe,.m-zone{min-width:0}
+.m-probe,.m-ops{background:#0418276e;border:1px solid #ffffff22;border-radius:12px;padding:7px 9px}
+.m-zone{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px;border-bottom:1px solid #ffffff1a;padding-bottom:4px}
+.m-zone span{font-weight:700;color:#8be4ff;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-zone small{color:#bfd8e8;font-size:10.5px;white-space:nowrap}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+.m-grid div{display:grid;gap:1px}
+.m-grid span,.m-kpis span{color:#9fc1d6;font-size:10.5px}
+.m-grid b{font-size:13px;color:#fff;font-variant-numeric:tabular-nums}
+.m-grid small{color:#b6d1e2;font-size:10.5px;font-variant-numeric:tabular-nums}
+.m-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
+.m-kpis div{background:#ffffff0f;border-radius:8px;padding:4px 3px;display:grid;gap:1px}
+.m-kpis b{font-size:12px;color:#7ce7ff;font-variant-numeric:tabular-nums}
+#mAdvice{margin:6px 0 0;font-size:11px;color:#d6eaf7;line-height:1.4}
+.m-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.m-presets button,.m-toggles button,.m-stations button{background:#ffffff14;border:1px solid #ffffff24;border-radius:9px;padding:5px 4px;font-size:11.5px;color:#e4f3fc}
+.m-presets button.active,.m-toggles button.on,.m-stations button.active{background:#1884ea;border-color:#7ad3ff;color:#fff}
+.m-sliders{display:grid;gap:4px}
+.m-sliders label{display:grid;grid-template-columns:50px minmax(0,1fr) 62px;align-items:center;gap:6px;font-size:11px;color:#cde3f2}
+.m-sliders input[type=range]{width:100%;margin:0;accent-color:#38bdf8;height:16px;cursor:pointer;touch-action:pan-x}
+.m-toggles{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.m-stations{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.m-stations button{flex-direction:column;gap:1px;padding:4px 2px;font-size:10.5px;line-height:1.15}
+.m-stations button b{font-size:11px;color:#8be4ff}
+.m-stations button.active b{color:#fff}
+@media(max-width:810px),(max-height:540px){#meteo{top:calc(var(--gap) + 52px + env(safe-area-inset-top));z-index:2;max-height:calc(100dvh - var(--gap) - 68px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+@media(max-width:470px){#meteo.mini{top:calc(var(--gap) + 52px + env(safe-area-inset-top));left:calc(var(--gap) + 74px);max-width:calc(100vw - 2*var(--gap) - 126px)}#meteo:not(.mini){top:calc(var(--gap) + 98px + env(safe-area-inset-top));left:var(--gap);width:calc(100vw - 2*var(--gap));max-height:calc(100dvh - var(--gap) - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+@media(max-width:385px){#meteo.mini #mBadge{display:none}}
 
 </style></head><body>
 <canvas id="view" aria-label="港口三维场景，拖动转向"></canvas>
@@ -66,9 +118,47 @@ header{z-index:2}
 <span class="name"><b id="title">青岛港</b><small id="sub">前湾港区 · 自动化码头</small></span><i data-i="down"></i></button>
 <button id="bay" aria-label="前湾全港总览" title="全港总览 · 7"><i data-i="globe"></i>全港</button>
 <div id="ports" class="paper" hidden><canvas id="chart" width="620" height="344" aria-label="前湾港池示意图，点击飞往对应位置"></canvas><div id="locations"></div></div></div>
-<div id="tools" class="paper"><button id="compare" aria-label="实景对照" title="实景对照"><i data-i="compare"></i><span>实景对照</span></button><button id="info" title="港口资料" aria-label="港口资料"><i data-i="book"></i><span>港口资料</span></button><button id="help" title="操作说明" aria-label="操作说明"><i data-i="help"></i></button><button id="full" title="全屏" aria-label="切换全屏"><i data-i="full"></i></button></div>
+<div id="tools" class="paper"><button id="meteoBtn" aria-label="微气象仿真" title="微气象仿真 · M" aria-expanded="true"><i data-i="wind"></i><span>微气象</span></button><button id="compare" aria-label="实景对照" title="实景对照"><i data-i="compare"></i><span>实景对照</span></button><button id="info" title="港口资料" aria-label="港口资料"><i data-i="book"></i><span>港口资料</span></button><button id="help" title="操作说明" aria-label="操作说明"><i data-i="help"></i></button><button id="full" title="全屏" aria-label="切换全屏"><i data-i="full"></i></button></div>
 </header>
 <div id="compass"><div id="needle"><b>北</b><svg viewBox="0 0 32 32"><path d="M16 1L22 16H10Z" fill="#ff614b"/><path d="M16 31L10 16H22Z" fill="white"/></svg></div></div>
+<aside id="meteo" class="glass" aria-label="港区微气象实时监测与调控">
+<div class="m-head">
+<button id="meteoExpand" type="button" aria-label="展开或收起微气象面板"><i data-i="wind"></i><b>港区微气象</b><span id="mBrief">东南 5.8 m/s</span></button>
+<em id="mBadge" class="ok">正常自动作业</em>
+<button id="meteoFold" type="button" aria-label="收起或展开微气象面板" title="收起 / 展开 · M"><i data-i="up"></i></button>
+</div>
+<div id="meteoBody">
+<div class="m-probe">
+<div class="m-zone"><span id="mZone">南岸双小车交接层</span><small id="mFactor">前沿海风暴露 ×1.00</small></div>
+<div class="m-grid">
+<div><span>局地风况</span><b id="mWind">东南 5.8 m/s</b><small id="mGust">4级 · 阵风 7.4 m/s</small></div>
+<div><span>温湿梯度</span><b id="mTemp">16.9 °C</b><small id="mRh">相对湿度 82%</small></div>
+<div><span>局部能见度</span><b id="mVis">7.4 km</b><small id="mAgl">探针高度 14 m</small></div>
+<div><span>盐雾沉降</span><b id="mSalt">0.34</b><small id="mSaltLv">中等海洋盐雾</small></div>
+</div>
+</div>
+<div class="m-ops">
+<div class="m-kpis">
+<div><span>吊具受风摆幅</span><b id="mSway">±1.4 cm</b></div>
+<div><span>激光/双目视距</span><b id="mLidar">67 m · 99%</b></div>
+<div><span>AGV 协同车速</span><b id="mAgv">100%</b></div>
+</div>
+<p id="mAdvice">吊具摆幅处于导板容差内，激光雷达与扭锁工位正常</p>
+</div>
+<div id="mPresets" class="m-presets" role="group" aria-label="典型微气象工况"></div>
+<div class="m-sliders">
+<label><span>基准风速</span><input id="sWind" type="range" min="0" max="22" step="0.2" value="5.8"><output id="vWind">5.8 m/s</output></label>
+<label><span>来流风向</span><input id="sDir" type="range" min="0" max="355" step="5" value="135"><output id="vDir">东南 135°</output></label>
+<label><span>平流海雾</span><input id="sFog" type="range" min="0" max="100" step="1" value="6"><output id="vFog">6%</output></label>
+<label><span>降雨强度</span><input id="sRain" type="range" min="0" max="100" step="1" value="0"><output id="vRain">0%</output></label>
+</div>
+<div class="m-toggles">
+<button id="tWind" type="button" class="on" aria-pressed="true">风场流线</button>
+<button id="tStation" type="button" class="on" aria-pressed="true">虚拟测站</button>
+</div>
+<div id="mStations" class="m-stations" role="group" aria-label="五处微气象监测站跳转"></div>
+</div>
+</aside>
 <div id="pad" class="glass">
 <button data-key="w" aria-label="前进" title="前进 W"><i data-i="up"></i></button>
 <button data-key="a" aria-label="向左" title="向左 A"><i data-i="left"></i></button>
@@ -130,7 +220,12 @@ renderer.shadowMap.type=T.PCFShadowMap;
 renderer.shadowMap.autoUpdate=false;
 const camera=new T.PerspectiveCamera(56,1,.28,29000);
 camera.rotation.order='YXZ';
-let scene, sun, sea, sky, binSize=220, L, seed, frameJobs, batches, maps, shadowAt, night=false;
+let scene, sun, hemi, sea, sky, weatherFx, binSize=220, L, seed, frameJobs, batches, maps, shadowAt, night=false;
+const meteoUniforms={
+ uMeteo:{value:new T.Vector4(0,0,0,0)},
+ uWind:{value:new T.Vector4(-.125,0,-.992,5.8)}
+};
+T.Material.prototype.onBeforeCompile=s=>Object.assign(s.uniforms,meteoUniforms);
 const pi=Math.PI, rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const pick=a=>a[Math.floor(rnd()*a.length)];
 const boxGeo=new T.BoxGeometry(), cylinderGeo=new T.CylinderGeometry(.5,.5,1,12);
@@ -195,17 +290,53 @@ function mirrorWater(t){
  if(prevCam.equals(camera.matrixWorld))return;
  prevCam.copy(camera.matrixWorld);
  mirrorCamera.copy(camera);mirrorCamera.position.y=-6-camera.position.y;mirrorCamera.rotation.x=-camera.rotation.x;
+ const fxVis=weatherFx?weatherFx.visible:false;
+ if(weatherFx)weatherFx.visible=false;
  sea.visible=false;sky.position.copy(mirrorCamera.position);
  renderer.setRenderTarget(reflected);renderer.render(scene,mirrorCamera);renderer.setRenderTarget(null);
  sky.position.copy(camera.position);sea.visible=true;
+ if(weatherFx)weatherFx.visible=fxVis;
 }
 const shaderVert='varying vec3 wp;void main(){vec4 p=modelMatrix*vec4(position,1.);wp=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}';
 // Fade all surfaces together at the boundary of the local map.
-const edgeGL='float edge(vec2 p){vec2 a=abs(p+vec2(0.,600.));return smoothstep(-1350.,-15.,max(a.x-5400.,a.y-4600.));}';
-T.ShaderChunk.fog_pars_vertex+='\nvarying vec2 border;'+edgeGL+'\n';
-T.ShaderChunk.fog_vertex+='\nborder=(cameraPosition+mvPosition.xyz*mat3(viewMatrix)).xz;\n';
-T.ShaderChunk.fog_pars_fragment+='\nvarying vec2 border;'+edgeGL+'\n';
-T.ShaderChunk.fog_fragment=T.ShaderChunk.fog_fragment.replace('fogColor, fogFactor','fogColor, max(fogFactor,edge(border))');
+const edgeGL=`
+uniform vec4 uMeteo;
+uniform vec4 uWind;
+float edge(vec2 p){vec2 a=abs(p+vec2(0.,600.));return smoothstep(-1350.,-15.,max(a.x-5400.,a.y-4600.));}
+float hashM(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+float noiseM(vec2 p){
+ vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hashM(i),hashM(i+vec2(1.,0.)),f.x),mix(hashM(i+vec2(0.,1.)),hashM(i+1.),f.x),f.y);
+}
+float bayPlume(vec2 p){
+ float bay=smoothstep(-2650.,-1400.,p.x)*smoothstep(-2750.,-1550.,p.y)*(1.-smoothstep(180.,1280.,p.y));
+ float mouth=smoothstep(1900.,3400.,p.x)*(1.-smoothstep(500.,2100.,p.y));
+ float wisp=.74+.34*noiseM(p*.0014-uWind.xz*uMeteo.w*.035)+.15*noiseM(p*.0042-uWind.xz*uMeteo.w*.07);
+ return clamp(max(bay,mouth*.86)*wisp,0.,1.22);
+}
+float seaMist(vec3 w){
+ float sf=uMeteo.x,rn=uMeteo.y;
+ if(sf<.005&&rn<.005)return 0.;
+ float H=155.+55.*sf;
+ vec3 a=cameraPosition,b=w;
+ float dist=length(b-a);
+ float ya=clamp(a.y,0.,H),yb=clamp(b.y,0.,H);
+ float dy=abs(a.y-b.y);
+ float frac=(a.y>=H&&b.y>=H)?0.:(dy>.5?abs(ya-yb)/dy:(1.-ya/H));
+ float vDens=max(0.,1.-.5*(ya+yb)/H);
+ vec2 lowXZ=b.y<a.y?mix(b.xz,a.xz,.22):mix(a.xz,b.xz,.22);
+ float adv=sf*sf*.0084*dist*frac*vDens*(.14+.94*bayPlume(lowXZ));
+ float rainHaze=rn*.00082*dist*(.45+.55*frac);
+ return 1.-exp(-(adv+rainHaze));
+}
+`;
+T.ShaderChunk.fog_pars_vertex+='\nvarying vec3 wFogPos;\n';
+T.ShaderChunk.fog_vertex+='\nwFogPos=cameraPosition+mvPosition.xyz*mat3(viewMatrix);\n';
+T.ShaderChunk.fog_pars_fragment+='\nvarying vec3 wFogPos;'+edgeGL+'\n';
+T.ShaderChunk.fog_fragment=T.ShaderChunk.fog_fragment.replace(
+ 'gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );',
+ 'if(uMeteo.z>.01&&wFogPos.y<.55){float fv=1.-abs(normalize(cameraPosition-wFogPos).y);gl_FragColor.rgb=gl_FragColor.rgb*(1.-.16*uMeteo.z)+vec3(.06,.085,.105)*uMeteo.z*pow(clamp(fv,0.,1.),3.);}\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, max(max(fogFactor,seaMist(wFogPos)),edge(wFogPos.xz)) );'
+);
 const noiseGL=`${edgeGL}
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noise(vec2 p){
@@ -217,37 +348,47 @@ float fbm(vec2 p){return noise(p)*.52+noise(p*2.14)*.26+noise(p*4.32)*.15+noise(
 function environment(){
  scene.background=new T.Color(0xcfe3ed);
  scene.fog=new T.FogExp2(0xcfe3ed,.00107);
- scene.add(new T.HemisphereLight(0xfffaff,0xb9c7dc,1.75));
+ hemi=new T.HemisphereLight(0xfffaff,0xb9c7dc,1.75);
+ scene.add(hemi);
  sun=new T.DirectionalLight(0xfff0d8,2.35);sun.castShadow=true;
  const S=Math.min(renderer.capabilities.maxTextureSize,mobile?2048:4096);sun.shadow.mapSize.set(S,S);sun.shadow.normalBias=.12;sun.shadow.bias=-.00025;
  Object.assign(sun.shadow.camera,{left:-230,right:230,top:230,bottom:-230,near:10,far:1200});
  sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);shadowAt=V(9999,0,0);
- sky=mesh(new T.SphereGeometry(24500,48,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:shaderVert,
+ sky=mesh(new T.SphereGeometry(24500,48,24),new T.ShaderMaterial({uniforms:{uMeteo:meteoUniforms.uMeteo,uWind:meteoUniforms.uWind},side:T.BackSide,depthWrite:false,vertexShader:shaderVert,
  fragmentShader:`varying vec3 wp;${noiseGL}
  void main(){
   vec3 dir=normalize(wp-cameraPosition);float h=max(0.,dir.y);
-  vec3 c=mix(vec3(.81,.89,.93),vec3(.18,.55,.85),pow(min(h*1.65,1.),.66));
-  vec2 p=dir.xz/(h+.046)*vec2(1.25,2.25);float a=fbm(p)*.78+fbm(p*4.)*.22;
-  c=mix(c,vec3(1.,.996,.967),smoothstep(.49,.73,a)*smoothstep(.012,.16,h)*.93);
+  float ov=clamp(uWind.y,0.,1.);
+  vec3 hz=mix(vec3(.81,.89,.93),vec3(.74,.79,.83),ov);
+  vec3 zn=mix(vec3(.18,.55,.85),vec3(.46,.55,.63),ov*.88);
+  vec3 c=mix(hz,zn,pow(min(h*1.65,1.),.66));
+  vec2 drift=uWind.xz*uMeteo.w*(.004+.0012*uWind.w);
+  vec2 p=dir.xz/(h+.046)*vec2(1.25,2.25)-drift;float a=fbm(p)*.78+fbm(p*4.)*.22;
+  vec3 cloudCol=mix(vec3(1.,.996,.967),vec3(.78,.82,.86),ov*.85);
+  c=mix(c,cloudCol,smoothstep(.49-.22*ov,.73-.14*ov,a)*smoothstep(.012,.16,h)*(.93+.05*ov));
   float s=max(dot(dir,normalize(vec3(-.58,.62,-.53))),0.);
-  c+=vec3(.16,.12,.06)*pow(s,9.)+vec3(.7)*pow(s,470.);
+  c+=(vec3(.16,.12,.06)*pow(s,9.)+vec3(.7)*pow(s,470.))*(1.-ov*.86);
   gl_FragColor=vec4(c,1.);
  }`}));
- sea=mesh(new T.PlaneGeometry(40000,40000),new T.ShaderMaterial({uniforms:{time:{value:0},mist:{value:0},reflection:{value:reflected.texture},screenSize:{value:reflectionSize}},vertexShader:shaderVert,
+ sea=mesh(new T.PlaneGeometry(40000,40000),new T.ShaderMaterial({uniforms:{time:{value:0},mist:{value:0},reflection:{value:reflected.texture},screenSize:{value:reflectionSize},uMeteo:meteoUniforms.uMeteo,uWind:meteoUniforms.uWind},vertexShader:shaderVert,
  fragmentShader:`varying vec3 wp;uniform float time,mist;uniform sampler2D reflection;uniform vec2 screenSize;${noiseGL}
  void main(){
   vec3 eye=cameraPosition-wp;float d=length(eye);vec3 v=normalize(eye);
-  vec2 p=wp.xz;float t=time*.45;
-  float a=fbm(p*vec2(.22,.6)+t*.55);
-  float b=fbm(p*vec2(.8,2.7)-vec2(t,t*.6));
+  vec2 p=wp.xz;float wsp=clamp(uWind.w/6.,0.35,3.2);float t=time*(.32+.18*wsp);
+  vec2 wf=uWind.xz*t;
+  float a=fbm(p*vec2(.22,.6)-wf*.85);
+  float b=fbm(p*vec2(.8,2.7)-wf*1.65);
   float w=a*.65+b*.35;float r=fbm(p*.024);
   vec3 base=mix(vec3(.047,.37,.49),vec3(.126,.62,.68),.18+.6*r);
-
-  base=mix(base,vec3(.51,.73,.81),.54*pow(1.-v.y,3.));
+  float ov=clamp(uWind.y,0.,1.);
+  base=mix(base,vec3(.24,.36,.42),ov*.42);
+  base=mix(base,mix(vec3(.51,.73,.81),vec3(.68,.75,.79),ov),.54*pow(1.-v.y,3.));
   float fade=1.-smoothstep(90.,620.,d);
-  base+=(w-.5)*(.19+.23*fade);
-  base+=smoothstep(.687,.86,w)*(.2+.5*fade);
-  base+=pow(max(0.,dot(reflect(-v,normalize(vec3((b-.5)*.32,1.,(a-.5)*.45))),normalize(vec3(-.58,.62,-.53)))),75.)*.56;
+  float chop=clamp(.72+.28*wsp,0.65,1.65);
+  base+=(w-.5)*(.19+.23*fade)*chop;
+  float capThr=clamp(.72-.014*uWind.w,.51,.74);
+  base+=smoothstep(capThr,capThr+.17,w)*(.18+.52*fade)*clamp(uWind.w/6.5,.3,2.1);
+  base+=pow(max(0.,dot(reflect(-v,normalize(vec3((b-.5)*.32*chop,1.,(a-.5)*.45*chop))),normalize(vec3(-.58,.62,-.53)))),75.)*.56*(1.-ov*.78);
   vec2 screen=gl_FragCoord.xy/screenSize;
   vec2 coord=vec2(screen.x,1.-screen.y)+vec2(a-.5,w-.5)*vec2(.025,.095);
   vec3 mirror=pow(texture2D(reflection,clamp(coord,0.,1.)).rgb,vec3(.455));
@@ -255,14 +396,17 @@ function environment(){
   base=mix(base,mirror,(.11+.27*(1.-v.y)+.12*exp(-abs(hull)*.062))*(1.-smoothstep(220.,450.,cameraPosition.y)));
   base*=1.-.32*exp(-abs(p.y)*.3)*(1.-smoothstep(1000.,1070.,abs(p.x)))-.36*exp(-abs(hull)*.16);
   base+=smoothstep(.48,.74,b)*exp(-abs(hull)*.95)*.35;
-  gl_FragColor=vec4(mix(base,vec3(.81,.89,.93),max(edge(wp.xz),1.-exp(-mist*mist*d*d))),1.);
+  vec3 fogCol=mix(vec3(.81,.89,.93),vec3(.75,.80,.84),ov);
+  gl_FragColor=vec4(mix(base,fogCol,max(max(edge(wp.xz),seaMist(wp)),1.-exp(-mist*mist*d*d))),1.);
  }`}),0,-3,0);sea.rotation.x=-pi/2;
 }
 function renderFrame(t){
  const h=camera.position.y;
  camera.near=Math.max(.24,h*.012);camera.updateProjectionMatrix();
- sea.material.uniforms.mist.value=scene.fog.density=.000054+.00086/(1+Math.pow(h/185,1.65));
- const limit=1.98/scene.fog.density;
+ const baseFog=.000054+.00086/(1+Math.pow(h/185,1.65));
+ const extraFog=(meteoUniforms.uMeteo.value.x*.00022+meteoUniforms.uMeteo.value.y*.00042)/(1+h/520);
+ sea.material.uniforms.mist.value=scene.fog.density=baseFog+extraFog;
+ const limit=Math.max(1500,1.98/baseFog);
  for(const m of districtTiles)m.visible=m.boundingBox.distanceToPoint(camera.position)<limit;
  sky.position.copy(camera.position);
  sea.material.uniforms.time.value=t;
@@ -274,6 +418,407 @@ function renderFrame(t){
  mirrorWater(t);renderer.render(scene,camera);
 }
 
+
+// Spatially heterogeneous port microclimate model and 3D field visualization.
+const GW=180,GH=154;
+const gridLand=new Float32Array(GW*GH),gridSea=new Float32Array(GW*GH),gridCanopy=new Float32Array(GW*GH),gridGreen=new Float32Array(GW*GH);
+let gridReady=false,windMesh,rainLines,stationGroup,meteoClock=0;
+const W={
+ preset:0,wind10:5.8,windDir:135,seaFog:.06,rain:0,
+ showWind:true,showStations:true,
+ trafficTime:0,craneTime:0,agvFactor:1,craneFactor:1
+};
+const weatherPresets=[
+ {name:'晴朗海风',wind10:5.8,windDir:135,seaFog:.06,rain:0,note:'日常东南海风，能见度良好，岸桥双小车交接与扭锁作业正常。'},
+ {name:'平流海雾',wind10:4.6,windDir:128,seaFog:.88,rain:0,note:'黄海暖湿气流经港池冷水面凝结，低空海雾聚集泊位前沿，内陆与高空较清晰。'},
+ {name:'强横风切变',wind10:14.2,windDir:315,seaFog:.10,rain:0,note:'西北强风经港池狭管与高度风切变放大，桥顶阵风达8级以上，吊具产生明显受风摆动。'},
+ {name:'降雨湿滑',wind10:9.4,windDir:105,seaFog:.28,rain:.78,note:'海风降雨致码头前沿混凝土场坪湿滑反光，雨滴散射降低激光雷达与双目有效视距。'}
+];
+const weatherStations=[
+ {code:'S1',name:'交接工位站',pos:[-24,14,12],cam:[16,23,68],aim:[-24,13,12],role:'双小车交接层 12.4m'},
+ {code:'S2',name:'岸桥顶测风',pos:[-24,86,9],cam:[48,96,74],aim:[-24,80,9],role:'QC10 桥顶 86m 高空风'},
+ {code:'S3',name:'堆场街谷站',pos:[19.5,9,162],cam:[52,24,112],aim:[19.5,8,168],role:'自动化箱区街谷遮挡'},
+ {code:'S4',name:'港池浮标站',pos:[240,4.5,-560],cam:[315,44,-430],aim:[240,4,-560],role:'前湾航道水面海雾核心'},
+ {code:'S5',name:'临港内陆站',pos:[1980,22,-3180],cam:[2220,165,-2880],aim:[1980,18,-3180],role:'北侧临港城区热岛对比'}
+];
+function blurGrid(src,passes=2){
+ let cur=Float32Array.from(src),nxt=new Float32Array(GW*GH);
+ for(let p=0;p<passes;p++){
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
+   let sum=0,cnt=0;
+   for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){
+    const x=i+di,z=j+dj;
+    if(x>=0&&x<GW&&z>=0&&z<GH){sum+=cur[z*GW+x];cnt++}
+   }
+   nxt[j*GW+i]=sum/cnt;
+  }
+  const tmp=cur;cur=nxt;nxt=tmp;
+ }
+ return cur;
+}
+function buildMeteoGrid(){
+ if(gridReady)return;
+ gridReady=true;
+ const cv=document.createElement('canvas');cv.width=GW;cv.height=GH;
+ const c=cv.getContext('2d');
+ c.fillStyle='#000';c.fillRect(0,0,GW,GH);
+ c.save();c.scale(GW/10800,GH/9200);c.translate(5400,5200);
+ const poly=p=>{c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1])};
+ c.fillStyle='#f00';
+ for(const p of region.land){poly(p);c.fill()}
+ for(const p of region.piers){poly(p);c.fill()}
+ c.globalCompositeOperation='lighter';
+ for(const [kind,p] of region.areas){
+  if(kind==='forest'||kind==='grass'){c.fillStyle='#00f';poly(p);c.fill()}
+  else if(kind==='residential'||kind==='commercial'||kind==='industrial'||kind==='retail'){c.fillStyle='#060';poly(p);c.fill()}
+ }
+ c.fillStyle='#0b0';
+ for(const [,,p] of region.houses){poly(p);c.fill()}
+ for(const [x,z,w,d] of region.infill)c.fillRect(x-w/2,z-d/2,w,d);
+ c.fillRect(-1020,110,2820,315);
+ c.fillRect(-1520,-1250,2320,380);
+ c.restore();
+ const raw=c.getImageData(0,0,GW,GH).data;
+ const seaRaw=new Float32Array(GW*GH),canRaw=new Float32Array(GW*GH),grnRaw=new Float32Array(GW*GH);
+ for(let k=0;k<GW*GH;k++){
+  const land=raw[k*4]>90?1:0;
+  gridLand[k]=land;seaRaw[k]=1-land;
+  canRaw[k]=Math.min(1,raw[k*4+1]/220);
+  grnRaw[k]=Math.min(1,raw[k*4+2]/220);
+ }
+ gridSea.set(blurGrid(seaRaw,3));
+ gridCanopy.set(blurGrid(canRaw,2));
+ gridGreen.set(blurGrid(grnRaw,2));
+}
+function bilerp(arr,x,z){
+ const u=Math.min(GW-1.001,Math.max(0,(x+5400)/10800*(GW-1)));
+ const v=Math.min(GH-1.001,Math.max(0,(z+5200)/9200*(GH-1)));
+ const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*GW+i;
+ return (1-b)*((1-a)*arr[k]+a*arr[k+1])+b*((1-a)*arr[k+GW]+a*arr[k+GW+1]);
+}
+function compassLabel(deg){
+ const d=((deg%360)+360)%360;
+ return ['北','东北','东','东南','南','西南','西','西北'][Math.round(d/45)%8];
+}
+function beaufort(v){
+ const cuts=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5];
+ let b=0;while(b<cuts.length&&v>=cuts[b])b++;return b;
+}
+function windVectorBase(){
+ const rad=(W.windDir-region.bearing)*pi/180;
+ return [-Math.cos(rad),-Math.sin(rad)];
+}
+function sampleWeather(x,y,z,t=0){
+ buildMeteoGrid();
+ const [bvx,bvz]=windVectorBase();
+ const isLand=bilerp(gridLand,x,z),seaNear=bilerp(gridSea,x,z);
+ const canopy=bilerp(gridCanopy,x,z),green=bilerp(gridGreen,x,z);
+ const ground=typeof relief==='function'?relief(x,z):0;
+ const agl=Math.max(1.2,y-ground);
+ const inBayCorridor=x>-2200&&x<3500&&z>-2050&&z<160;
+ let vx=bvx,vz=bvz;
+ let surfaceGain=1+.16*(1-isLand)*(inBayCorridor?1.15:.9);
+ let factorTag='标准海陆边界层';
+ let zone=isLand<.45?(inBayCorridor?'前湾港池航道':'外海开阔水面'):'港区陆域场坪';
+ if(!isLand||isLand<.45){
+  if(inBayCorridor&&agl<185){
+   const align=(1-agl/185)*.34*(vx>=0?1:-1);
+   vx+=align*.98;vz+=align*-.14;
+   const n=Math.hypot(vx,vz)||1;vx/=n;vz/=n;
+   factorTag='港池狭管加速 ×'+surfaceGain.toFixed(2);
+  }else factorTag='海面低粗糙度 ×'+surfaceGain.toFixed(2);
+ }
+ const alpha=.11*(1-isLand)+.155*isLand+.115*canopy;
+ const heightGain=Math.pow(Math.min(agl,380)/10,alpha);
+ let localGain=1,turb=.13+.13*canopy;
+ if(Math.abs(x)<1015&&z>108&&z<418&&agl<24){
+  const lane=Math.abs(x-Math.round(x/39)*39);
+  const hFrac=Math.min(1,agl/18);
+  if(lane<14.8&&agl<16){
+   localGain=.52+.18*hFrac;turb+=.16;
+   zone='南岸箱区腹地 · 遮挡区';factorTag='箱垛尾流遮挡 ×'+localGain.toFixed(2);
+  }else{
+   const cross=Math.abs(vx),along=Math.abs(vz);
+   const cvx=vx*(.38+.45*hFrac),cvz=vz*(.72+.22*hFrac);
+   const cNorm=Math.hypot(cvx,cvz)||1;
+   vx=cvx/cNorm;vz=cvz/cNorm;
+   localGain=Math.min(1.04,(.64*along+.44*cross)+.24*hFrac);
+   turb+=.21;
+   zone='南岸箱区街谷 · 通道层';factorTag='箱区街谷遮挡 ×'+localGain.toFixed(2);
+  }
+ }else if(Math.abs(x)<1030&&z>=-45&&z<=108){
+  if(agl>42){zone='南岸岸桥高空 · 风切变层';factorTag='高空风切变 ×'+heightGain.toFixed(2)}
+  else if(agl>9){zone='南岸双小车交接层';factorTag='前沿海风暴露 ×'+(heightGain*localGain).toFixed(2)}
+  else{zone='南岸码头前沿 · AGV车道';factorTag='近地前沿层 ×'+(heightGain*localGain).toFixed(2)}
+  if(z>-18&&z<34&&agl<26&&bvz>.15&&[-490,0,515].some(sx=>Math.abs(x-sx)<118)){
+   localGain*=.79;turb+=.1;factorTag='靠泊船体尾流 ×'+localGain.toFixed(2);
+  }
+ }else if(z<-820&&z>-1850&&x>-1600&&x<2750&&isLand>=.45){
+  zone='北岸集装箱与综合码头';
+  if(canopy>.4&&agl<18){localGain*=.68;factorTag='北岸堆场遮挡 ×'+localGain.toFixed(2)}
+ }else if(ground>16){
+  zone='南侧大涧山林地';
+ }else if(canopy>.42&&z<-2600){
+  zone='北侧临港城区';
+ }else if(x<-2100){
+  zone='西侧临港物流区';
+ }
+ if(canopy>.36&&agl<22&&!(Math.abs(x)<1015&&z>108&&z<418)){
+  const shelter=1-.31*canopy*(1-agl/22);
+  localGain*=shelter;
+  if(shelter<.86)factorTag='建筑群冠层阻滞 ×'+shelter.toFixed(2);
+ }
+ const upGround=typeof relief==='function'?relief(x-bvx*150,z-bvz*150):0;
+ if(upGround>ground+10&&agl<95){
+  const lee=Math.max(.64,1-.0058*(upGround-ground)*(1-agl/95));
+  localGain*=lee;zone='山地背风遮挡坡';factorTag='山体背风遮挡 ×'+lee.toFixed(2);
+ }else if(ground>26&&ground>=upGround&&agl<70){
+  const crest=1+Math.min(.23,ground*.0021);
+  localGain*=crest;factorTag='山脊迎风加速 ×'+crest.toFixed(2);
+ }
+ if(agl>55&&factorTag.startsWith('标准'))factorTag='高空风切变 ×'+heightGain.toFixed(2);
+ const meanSpeed=Math.max(.2,W.wind10*surfaceGain*heightGain*localGain);
+ const wave=.55*Math.sin(t*.82+x*.0085+z*.0065)+.45*Math.sin(t*1.87-x*.016+y*.028);
+ const speed=Math.max(.1,meanSpeed*(1+turb*.38*wave));
+ const gust=meanSpeed*(1+turb*1.42);
+ const sunWarm=1-.68*Math.max(W.seaFog,W.rain);
+ const baseT=17.6-2.1*W.seaFog-2.5*W.rain-Math.max(0,W.wind10-8)*.22;
+ const temp=baseT-1.55*seaNear+(1.38*canopy+.55*isLand)*sunWarm-.68*green-.0065*y;
+ const rh=Math.min(99,Math.max(38,Math.round(74+23*W.seaFog+20*W.rain+11*seaNear-9*canopy*sunWarm+4*green-Math.min(8,agl*.022))));
+ const salt=Math.min(.99,Math.max(.04,seaNear*(.36+.36*W.seaFog+.028*W.wind10)*Math.exp(-agl/120)));
+ const bayBox=Math.max(0,Math.min(1,(x+2650)/1250))*Math.max(0,Math.min(1,(z+2750)/1200))*Math.max(0,Math.min(1,(1280-z)/1100));
+ const mouthBox=x>1900&&z<2100?Math.min(1,(x-1900)/1500)*Math.max(0,Math.min(1,(2100-z)/1600))*.86:0;
+ const plume=Math.max(bayBox,mouthBox)*(.35+.68*seaNear);
+ const H=155+55*W.seaFog;
+ const vertFog=Math.max(0,1-y/H);
+ const sigma=.00031+W.seaFog*W.seaFog*.0132*(.11+.95*plume)*vertFog+W.rain*.00145*(.5+.5*vertFog);
+ const vis=Math.min(9800,Math.max(135,Math.round(3/sigma)));
+ const localDir=(((Math.atan2(-vz,-vx)*180/pi+region.bearing)%360)+360)%360;
+ return {
+  speed,meanSpeed,gust,vx:vx*speed,vz:vz*speed,ux:vx,uz:vz,
+  dirDeg:Math.round(localDir),dirText:compassLabel(localDir),bft:beaufort(speed),
+  temp,rh,vis,salt,zone,factorTag,agl
+ };
+}
+function evaluateOperations(t){
+ const crane=sampleWeather(-24,48,10.4,t);
+ const handoff=sampleWeather(-24,12.4,10.4,t);
+ const swayCm=Math.round((.023*crane.speed*crane.speed+.011*crane.gust*crane.gust)*10)/10;
+ const fogLoss=handoff.vis<320?.38:handoff.vis<750?.22:W.seaFog*.12;
+ const atten=Math.max(.38,Math.min(1,1-fogLoss-.28*W.rain));
+ const lidarM=Math.round(68*atten),sensorPct=Math.round(atten*100);
+ const visFac=handoff.vis<260?.52:handoff.vis<650?.74:1;
+ const rainFac=1-.32*W.rain;
+ const windFac=crane.gust>20?.46:crane.gust>14.5?.72:1;
+ W.agvFactor=Math.max(.38,Math.min(visFac,rainFac,windFac));
+ W.craneFactor=crane.gust>21?.26:crane.gust>15?.64:1-.15*W.rain;
+ let level='ok',levelText='正常自动作业',advice='吊具摆幅处于导板容差内，激光雷达与扭锁工位正常';
+ if(crane.gust>=17.2||handoff.vis<220){
+  level='danger';
+  levelText=crane.gust>=17.2?'强风预警 · 限制高空吊装':'浓雾预警 · 低能见度限速';
+  advice=crane.gust>=17.2?'桥顶阵风达8级阈值，启动防风限速与吊具抑摆保护':'前沿平流海雾浓密，点云散射增强，AGV低速巡航';
+ }else if(crane.gust>=12.5||handoff.vis<650||W.rain>=.35||W.seaFog>=.5){
+  level='warn';
+  levelText=W.rain>=.35?'降雨湿滑 · 感知补偿':(W.seaFog>=.5||handoff.vis<650)?'平流海雾 · 散射降速':'微摆补偿 · 降速协同';
+  advice=W.rain>=.35?'场坪与扭锁表面潮湿反光，启用点云滤波与制动降速':(W.seaFog>=.5||handoff.vis<650)?'港池与前沿低空海雾浓密，点云米氏散射增强，AGV协同降速':'交接层存在阵风切变，开启视觉与激光吊具微摆跟踪';
+ }
+ return {crane,handoff,swayCm,lidarM,sensorPct,agvPct:Math.round(W.agvFactor*100),level,levelText,advice};
+}
+const windParticles=[];
+function spawnWindParticle(p,init=false){
+ if(p.micro){
+  p.x=(Math.random()*2-1)*720;
+  p.z=-170+Math.random()*590;
+  p.y=3.5+Math.pow(Math.random(),1.25)*84;
+ }else{
+  p.x=(Math.random()*2-1)*3450;
+  p.z=-3150+Math.random()*4300;
+  p.y=18+Math.random()*135;
+ }
+ p.life=init?Math.random():0;
+}
+function windColor(speed,out){
+ if(speed<4.5)out.setRGB(.22,.74,.97);
+ else if(speed<8.5)out.setRGB(.16,.84,.72);
+ else if(speed<13.5)out.setRGB(.98,.80,.16);
+ else out.setRGB(.98,.38,.36);
+}
+function buildStationModels(){
+ stationGroup=new T.Group();
+ weatherFx.add(stationGroup);
+ const poleMat=new T.MeshLambertMaterial({color:0xd8e2e8});
+ const orangeMat=new T.MeshLambertMaterial({color:0xf97316});
+ const sensorMat=new T.MeshBasicMaterial({color:0x38bdf8});
+ weatherStations.forEach((st,idx)=>{
+  const g=new T.Group();
+  const [x,y,z]=st.pos;
+  if(idx===3){
+   const buoy=mesh(cylinderGeo,new T.MeshLambertMaterial({color:0xfacc15}),0,-1.8,0,g);buoy.scale.set(5.4,2.4,5.4);
+   const ring=mesh(cylinderGeo,orangeMat,0,-.4,0,g);ring.scale.set(3.8,.8,3.8);
+   const mast=mesh(cylinderGeo,poleMat,0,1.6,0,g);mast.scale.set(.26,3.8,.26);
+  }else if(idx!==1){
+   const h=idx===4?8:5.2;
+   const mast=mesh(cylinderGeo,poleMat,0,-h/2,0,g);mast.scale.set(.22,h,.22);
+   const arm=mesh(boxGeo,poleMat,0,0,0,g);arm.scale.set(1.8,.12,.12);
+  }
+  const beacon=mesh(cylinderGeo,sensorMat,0,.45,0,g);beacon.scale.set(.62,.62,.62);
+  const tex=paint(420,124,(c,W,H)=>{
+   c.fillStyle='rgba(8,33,52,0.86)';
+   c.beginPath();c.roundRect(6,6,W-12,H-12,24);c.fill();
+   c.lineWidth=4;c.strokeStyle='#4fd1ff';c.stroke();
+   c.fillStyle='#4fd1ff';c.font='bold 34px Arial';c.fillText(st.code,26,52);
+   c.fillStyle='#fff';c.font='bold 34px "Microsoft YaHei",Arial';c.fillText(st.name,88,52);
+   c.fillStyle='#b8d9eb';c.font='24px "Microsoft YaHei",Arial';c.fillText(st.role,26,94);
+  });
+  const sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false,transparent:true}));
+  const scale=idx>=3?36:14;
+  sp.scale.set(scale,scale*(124/420),1);
+  sp.position.set(0,idx>=3?14:4.6,0);
+  sp.renderOrder=6;
+  g.add(sp);
+  st.sprite=sp;
+  g.position.set(x,y,z);
+  stationGroup.add(g);
+ });
+}
+function initWeather(){
+ buildMeteoGrid();
+ weatherFx=new T.Group();
+ scene.add(weatherFx);
+ const count=mobile?300:520;
+ windParticles.length=0;
+ const mat=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.84,depthWrite:false,fog:false});
+ windMesh=new T.InstancedMesh(boxGeo,mat,count);
+ windMesh.frustumCulled=false;
+ windMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+ const col=new T.Color(0x2dd4bf);
+ for(let i=0;i<count;i++){
+  const p={micro:i<Math.floor(count*.54),x:0,y:0,z:0,life:0};
+  spawnWindParticle(p,true);
+  windParticles.push(p);
+  windMesh.setColorAt(i,col);
+ }
+ weatherFx.add(windMesh);
+ const rainCount=mobile?550:1100;
+ const rPos=new Float32Array(rainCount*6);
+ for(let i=0;i<rainCount;i++){
+  const rx=(Math.random()*2-1)*95,ry=Math.random()*68,rz=(Math.random()*2-1)*95;
+  const o=i*6;
+  rPos[o]=rx;rPos[o+1]=ry;rPos[o+2]=rz;
+  rPos[o+3]=rx;rPos[o+4]=ry-2.4;rPos[o+5]=rz;
+ }
+ const rGeo=new T.BufferGeometry();
+ rGeo.setAttribute('position',new T.BufferAttribute(rPos,3));
+ rainLines=new T.LineSegments(rGeo,new T.LineBasicMaterial({color:0xd8ecff,transparent:true,opacity:.48,depthWrite:false}));
+ rainLines.visible=false;rainLines.frustumCulled=false;
+ weatherFx.add(rainLines);
+ buildStationModels();
+}
+const tmpColor=new T.Color(),tmpDummy=new T.Object3D();
+function stepWeather(dt,t){
+ if(!scene||!weatherFx)return;
+ const ops=evaluateOperations(t);
+ W.trafficTime+=dt*W.agvFactor;
+ W.craneTime+=dt*W.craneFactor;
+ const [bvx,bvz]=windVectorBase();
+ const overcast=Math.min(1,W.seaFog*.72+W.rain*.85);
+ meteoUniforms.uMeteo.value.set(W.seaFog,W.rain,Math.min(1,W.rain*1.15+Math.max(0,W.seaFog-.7)*.5),t);
+ meteoUniforms.uWind.value.set(bvx,overcast,bvz,W.wind10);
+ const fogR=.81-.06*overcast,fogG=.89-.09*overcast,fogB=.93-.09*overcast;
+ scene.fog.color.setRGB(fogR,fogG,fogB);
+ scene.background.setRGB(fogR,fogG,fogB);
+ if(sun)sun.intensity=2.35*(1-.56*overcast);
+ if(hemi)hemi.intensity=1.75*(1-.2*overcast);
+ const showOverlay=typeof paired==='undefined'||!paired;
+ weatherFx.visible=showOverlay;
+ if(stationGroup){
+  stationGroup.visible=showOverlay&&W.showStations;
+  if(stationGroup.visible){
+   const camDist=camera.position;
+   for(const st of weatherStations){
+    const d=Math.hypot(camDist.x-st.pos[0],camDist.y-st.pos[1],camDist.z-st.pos[2]);
+    const s=Math.min(88,Math.max(10.5,d*.065));
+    st.sprite.scale.set(s,s*(124/420),1);
+   }
+  }
+ }
+ if(windMesh){
+  windMesh.visible=showOverlay&&W.showWind;
+  if(windMesh.visible){
+   for(let i=0;i<windParticles.length;i++){
+    const p=windParticles[i];
+    const w=sampleWeather(p.x,p.y,p.z,t);
+    const mult=p.micro?2.4:13.5;
+    p.x+=w.vx*dt*mult;p.z+=w.vz*dt*mult;
+    p.life+=dt*(p.micro?.32:.21);
+    const out=p.micro?(Math.abs(p.x)>780||p.z<-220||p.z>460):(Math.abs(p.x)>3650||p.z<-3350||p.z>1300);
+    if(p.life>=1||out)spawnWindParticle(p,false);
+    const cd=Math.hypot(p.x-camera.position.x,p.y-camera.position.y,p.z-camera.position.z);
+    const fade=Math.sin(Math.min(1,p.life)*pi)*Math.min(1,Math.max(0,(cd-(p.micro?8:42))/32));
+    const len=(p.micro?7.2+w.speed*1.22:32+w.speed*4.1)*(.45+.55*fade);
+    const thick=(p.micro?.52:1.7)*fade;
+    tmpDummy.position.set(p.x,p.y+(typeof relief==='function'?relief(p.x,p.z)*.25:0),p.z);
+    tmpDummy.rotation.set(0,-Math.atan2(w.vz,w.vx),0);
+    tmpDummy.scale.set(len,thick,thick);
+    tmpDummy.updateMatrix();
+    windMesh.setMatrixAt(i,tmpDummy.matrix);
+    windColor(w.speed,tmpColor);
+    windMesh.setColorAt(i,tmpColor);
+   }
+   windMesh.instanceMatrix.needsUpdate=true;
+   if(windMesh.instanceColor)windMesh.instanceColor.needsUpdate=true;
+  }
+ }
+ if(rainLines){
+  rainLines.visible=showOverlay&&W.rain>.03;
+  if(rainLines.visible){
+   rainLines.position.set(camera.position.x,Math.max(0,camera.position.y-28),camera.position.z);
+   rainLines.material.opacity=.18+.45*W.rain;
+   const arr=rainLines.geometry.attributes.position.array;
+   const camW=sampleWeather(camera.position.x,camera.position.y,camera.position.z,t);
+   const fall=(26+16*W.rain)*dt,dx=camW.vx*dt*.75,dz=camW.vz*dt*.75;
+   const sx=camW.vx*.14,sz=camW.vz*.14,slen=1.8+1.8*W.rain;
+   for(let o=0;o<arr.length;o+=6){
+    let x=arr[o]+dx,y=arr[o+1]-fall,z=arr[o+2]+dz;
+    if(y<0){y+=68;x=(Math.random()*2-1)*95;z=(Math.random()*2-1)*95}
+    if(x>95)x-=190;else if(x<-95)x+=190;
+    if(z>95)z-=190;else if(z<-95)z+=190;
+    arr[o]=x;arr[o+1]=y;arr[o+2]=z;
+    arr[o+3]=x-sx;arr[o+4]=y+slen;arr[o+5]=z-sz;
+   }
+   rainLines.geometry.attributes.position.needsUpdate=true;
+  }
+ }
+ meteoClock+=dt;
+ if(meteoClock>.12&&typeof updateMeteoUI==='function'){meteoClock=0;updateMeteoUI(t,ops)}
+}
+function drawWindChart(c,extent){
+ if(!W.showWind)return;
+ const [x0,z0,w,d]=extent;
+ c.save();
+ c.lineWidth=22;c.lineCap='round';
+ for(let x=x0+520;x<x0+w-350;x+=980){
+  for(let z=z0+460;z<z0+d-350;z+=860){
+   const s=sampleWeather(x,20,z,0);
+   const len=130+Math.min(210,s.speed*13);
+   const ex=x+s.ux*len,ez=z+s.uz*len;
+   c.strokeStyle=s.speed>12?'rgba(230,68,58,0.78)':s.speed>7.5?'rgba(217,138,15,0.75)':'rgba(8,115,215,0.62)';
+   c.beginPath();c.moveTo(x,z);c.lineTo(ex,ez);
+   const px=-s.uz*58,pz=s.ux*58;
+   c.moveTo(ex,ez);c.lineTo(ex-s.ux*85+px,ez-s.uz*85+pz);
+   c.moveTo(ex,ez);c.lineTo(ex-s.ux*85-px,ez-s.uz*85-pz);
+   c.stroke();
+  }
+ }
+ if(W.showStations){
+  c.font='bold 185px Arial';c.textAlign='center';
+  for(const st of weatherStations){
+   c.fillStyle='#083352';c.beginPath();c.arc(st.pos[0],st.pos[2],115,0,pi*2);c.fill();
+   c.fillStyle='#63e2ff';c.fillText(st.code,st.pos[0],st.pos[2]+62);
+  }
+ }
+ c.restore();
+}
 
 const cargoGeo=new T.BoxGeometry(),uv=cargoGeo.attributes.uv;
 for(let i=0;i<24;i++){
@@ -505,11 +1050,17 @@ function sts(x,index,detail){
   const root=new T.Group();scene.add(root);root.position.x=x;
   mesh(boxGeo,material,0,level,0,root).scale.set(width,1.46,3.65);
   const ropes=[];
-  for(let s of [-1,1])for(let q of [-1,1])ropes.push(mesh(boxGeo,wire,s*5,0,q*1.1,root));
+  for(let s of [-1,1])for(let q of [-1,1])ropes.push({m:mesh(boxGeo,wire,s*5,0,q*1.1,root),sx:s*5,sz:q*1.1});
   const spreader=mesh(boxGeo,material,0,0,0,root);spreader.scale.set(12.56,.85,2.9);
-  return (z,h)=>{
-   root.position.z=z;spreader.position.y=h;
-   for(const rope of ropes){rope.scale.set(.105,level-h,.105);rope.position.y=(level+h)/2}
+  return (z,h,dx=0,dz=0)=>{
+   const len=Math.max(.5,level-h);
+   root.position.z=z;spreader.position.set(dx,h,dz);
+   spreader.rotation.set(dz/len*.55,0,-dx/len*.55);
+   for(const {m,sx,sz} of ropes){
+    m.scale.set(.105,len,.105);
+    m.position.set(sx+dx*.5,(level+h)/2,sz+dz*.5);
+    m.rotation.set(dz/len,0,-dx/len);
+   }
   };
  }
  const main=hoist(45.6,13.72),portal=hoist(27.1,17.6);
@@ -519,16 +1070,35 @@ function sts(x,index,detail){
  const drop=deckY+3.02,low=1.8+3.02;
  frameJobs.push(t=>{
   // Reverse the same transfer for the return leg. Both hooks wait clear during handoff.
-  const p=1-Math.abs(1-2*((t/(96)+index*.271)%1));
+  const ct=typeof W==='object'?W.craneTime:t;
+  const p=1-Math.abs(1-2*((ct/(96)+index*.271)%1));
   const ease=(a,b)=>.5-.5*Math.cos(pi*Math.min(1,Math.max(0,(p-a)/(b-a))));
   const z=-32+((bay)+32)*ease(.06,.25);
   const h=32+6*ease(0,.06)-(38-(drop))*ease(.25,.39);
-  main(z,h+((37-drop)*ease(.41,.54)));
+  const mh=h+((37-drop)*ease(.41,.54));
   const gz=landing-(landing-bay)*ease(.55,.64)+(landing-bay)*ease(.78,.88);
   const gh=22-(22-drop)*ease(.64,.7)+(22-drop)*ease(.72,.78)-(22-low)*ease(.88,.98);
-  portal?.(gz,gh);
+  let sx=0,sz=0,psx=0,psz=0;
+  if(typeof sampleWeather==='function'){
+   const mw=sampleWeather(x,45,z,t);
+   const amp=Math.min(.42,(.0009*mw.speed*mw.speed+.00035*mw.gust*mw.gust)*Math.max(.15,(45.6-mh)/28));
+   const osc=Math.sin(t*1.18+index*1.7)+.38*Math.sin(t*2.35+index);
+   sx=(mw.ux*amp*.65+mw.uz*amp*.35)*osc+mw.ux*amp*.35;
+   sz=(mw.uz*amp*.65-mw.ux*amp*.35)*osc+mw.uz*amp*.35;
+   const pw=sampleWeather(x,24,gz,t);
+   const pamp=Math.min(.26,(.0007*pw.speed*pw.speed+.0003*pw.gust*pw.gust)*Math.max(.12,(27.1-gh)/22));
+   const posc=Math.sin(t*1.48+index*2.1)+.32*Math.cos(t*2.6+index);
+   psx=pw.ux*pamp*(.35+.65*posc);
+   psz=pw.uz*pamp*(.35+.65*posc);
+  }
+  main(z,mh,sx,sz);
+  portal?.(gz,gh,psx,psz);
   const viaPortal=p>=.7;
-  load.position.set(x,(viaPortal?gh:h)-1.72,viaPortal?gz:z);
+  const suspended=p<.39||(p>=.7&&p<.98);
+  const lx=suspended?(viaPortal?psx:sx):0,lz=suspended?(viaPortal?psz:sz):0;
+  const rLen=viaPortal?Math.max(1,27.1-gh):Math.max(1,45.6-h);
+  load.position.set(x+lx,(viaPortal?gh:h)-1.72,(viaPortal?gz:z)+lz);
+  load.rotation.set(lz/rLen*.55,0,-lx/rLen*.55);
  });
 }
 function yardCrane(x,z,number){
@@ -609,7 +1179,7 @@ function vehicle(x,z,dir,loaded){
   mesh(cargoGeo,mat,0,3.07,0,car).scale.set(12.17,2.58,2.44);
  }
  
- frameJobs.push(t=>car.position.x=((x+dir*t*5.5+L*1000)%L+L)%L-L/2);
+ frameJobs.push(t=>{const vt=typeof W==='object'?W.trafficTime:t;car.position.x=((x+dir*vt*5.5+L*1000)%L+L)%L-L/2});
 }
 
 function layout(){
@@ -684,7 +1254,7 @@ function layout(){
 function buildSite(){
  prevCam.identity();seed=3341;L=region.length;frameJobs=[];scene=new T.Scene();batches=new Map();
  maps={road:concrete(),city:windows(),cargo0:cargoMat(''),cargo1:cargoMat('PACIFIC'),cargo2:cargoMat('OCEAN'),lamp:glow};
- environment();layout();tug(-84,-57);tug(78,-57);flush();district();
+ environment();layout();tug(-84,-57);tug(78,-57);flush();district();initWeather();
 }
 
 function concrete(){
@@ -964,7 +1534,8 @@ const icons={
  ship:'M3 20q2 2 4 0t4 0 4 0 5 0M6 17l-3-5 9-3 9 3-3 5M6 11V6h12v5M10 6V3h4v3m-2 3v8',
  box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M8 4l9 5',
  road:'M2 20L8 4h8l6 16M12 5v3m0 4v2m0 4v3',
- mouse:'M6 9a6 6 0 0 1 12 0v6a6 6 0 0 1-12 0zM12 7v3'
+ mouse:'M6 9a6 6 0 0 1 12 0v6a6 6 0 0 1-12 0zM12 7v3',
+ wind:'M3 8h10.5a2.4 2.4 0 1 0-2.3-3M2 12h15.5a2.4 2.4 0 1 1-2.3 3M4 16h8.5a2.2 2.2 0 1 1-2.1 2.8'
 };
 function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[name]+'"/></svg>'}
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
@@ -982,9 +1553,10 @@ const spots=[
  ['西侧物流区','road',[-2370,141,-652],[-3040,16,-1200]],
  ['南岸山景','globe',[-1432,342,2540],[280,0,-240]]
 ];
-let heading=0,pitch=0,keys=new Set(),presses=new Map(),look,choice=0,drag=false,anim=null,activeTime=0,last=0;
+let heading=0,pitch=0,keys=new Set(),presses=new Map(),look,choice=0,drag=false,anim=null,activeTime=0,last=0,activeStation=-1;
 const clamp=(a,b,c)=>Math.min(c,Math.max(a,b));
 const buttons=()=>Array.from($('spots').children);
+function syncStationBtns(){document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('active',+b.dataset.st===activeStation))}
 function setSpot(i){
  choice=i;
  $('sub').textContent=i===6?'前湾港区 · 全港总览':'前湾港区 · '+(i===-1?'自由漫游':i>=6?spots[i][0]:'自动化码头');
@@ -992,6 +1564,7 @@ function setSpot(i){
  buttons().forEach((b,j)=>{b.classList.toggle('active',i==j);b.setAttribute('aria-pressed',i==j)});
 }
 function jump(i,smooth=true){
+ activeStation=-1;syncStationBtns();
  menu(false);setSpot(i);resetInput();
  let [,,from,target]=spots[i];
  const p=V(...from),v=V(...target);
@@ -1022,7 +1595,7 @@ function resetInput(){pendingKeys.clear();keys.clear();presses.clear();look=null
 function hold(){document.querySelectorAll('[data-key]').forEach(e=>e.classList.toggle('held',isDown(e.dataset.key)))}
 const pendingKeys=new Set();
 const isDown=k=>keys.has(k)||Array.from(presses.values()).some(o=>o.k===k);
-function manual(){if(choice>=0)setSpot(-1);anim=null;$('tip').classList.add('hide')}
+function manual(){if(activeStation>=0){activeStation=-1;syncStationBtns()}if(choice>=0)setSpot(-1);anim=null;$('tip').classList.add('hide')}
 function move(dt){
  let f=+isDown('w')-isDown('s'),r=+isDown('d')-isDown('a'),v=+isDown('e')-isDown('q');
  if(!f&&!r&&!v)return;
@@ -1037,6 +1610,7 @@ addEventListener('keydown',e=>{
  if($('panel').open||e.ctrlKey||e.metaKey||e.altKey)return;
  let k=code(e);if(paired&&k==='escape')return leaveCompare(false);if(paired&&/^[1-9]$/.test(k))return;
  if(k=='escape')return menu(false);
+ if(k==='m'&&!paired&&!e.repeat)return toggleMeteo();
  if(/^[1-9]$/.test(k)&&!e.repeat)return jump(+k-1);
  if(!['w','a','s','d','e','q','shift'].includes(k))return;
  e.preventDefault();if(k!='shift'){manual();if(!keys.has(k))pendingKeys.add(k)}keys.add(k);hold();
@@ -1082,9 +1656,89 @@ function tick(now){
  camera.rotation.set(pitch,-heading,0,'YXZ');
  $('meters').value=Math.round(p.y)+' m';
  $('needle').style.transform='rotate('+(-heading*180/pi-region.bearing+90)+'deg)';
+ stepWeather(dt,activeTime);
  frameJobs.forEach(job=>job(activeTime));renderFrame(activeTime);
  requestAnimationFrame(tick);
 }
+function toggleMeteo(force){
+ const open=typeof force==='boolean'?force:$('meteo').classList.contains('mini');
+ $('meteo').classList.toggle('mini',!open);
+ $('meteoBtn').classList.toggle('on',open);
+ $('meteoBtn').setAttribute('aria-expanded',open);
+}
+function syncMeteoControls(){
+ $('sWind').value=W.wind10;$('vWind').value=W.wind10.toFixed(1)+' m/s';
+ $('sDir').value=W.windDir;$('vDir').value=compassLabel(W.windDir)+' '+Math.round(W.windDir)+'°';
+ $('sFog').value=Math.round(W.seaFog*100);$('vFog').value=Math.round(W.seaFog*100)+'%';
+ $('sRain').value=Math.round(W.rain*100);$('vRain').value=Math.round(W.rain*100)+'%';
+ document.querySelectorAll('[data-wp]').forEach(b=>b.classList.toggle('active',+b.dataset.wp===W.preset));
+ $('tWind').classList.toggle('on',W.showWind);$('tWind').setAttribute('aria-pressed',W.showWind);
+ $('tStation').classList.toggle('on',W.showStations);$('tStation').setAttribute('aria-pressed',W.showStations);
+}
+function applyWeatherPreset(idx){
+ const pr=weatherPresets[idx];if(!pr)return;
+ W.preset=idx;W.wind10=pr.wind10;W.windDir=pr.windDir;W.seaFog=pr.seaFog;W.rain=pr.rain;
+ syncMeteoControls();
+ stepWeather(0,activeTime);
+ updateMeteoUI(activeTime,evaluateOperations(activeTime));
+ if(!$('ports').hidden)chart();
+}
+function jumpStation(idx){
+ const st=weatherStations[idx];if(!st)return;
+ menu(false);setSpot(-1);resetInput();
+ activeStation=idx;syncStationBtns();
+ $('sub').textContent='前湾港区 · '+st.code+' '+st.name;
+ if(!W.showStations){W.showStations=true;syncMeteoControls()}
+ const p=V(...st.cam),v=V(...st.aim);
+ const d=v.sub(p),h=Math.atan2(d.x,-d.z),tilt=Math.atan2(d.y,Math.hypot(d.x,d.z));
+ anim={p0:camera.position.clone(),p,h0:heading,delta:Math.atan2(Math.sin(h-heading),Math.cos(h-heading)),t0:pitch,tilt,start:performance.now()};
+ updateMeteoUI(activeTime,evaluateOperations(activeTime));
+}
+function updateMeteoUI(t,ops){
+ const st=activeStation>=0?weatherStations[activeStation]:null;
+ const pos=st?st.pos:[camera.position.x,camera.position.y,camera.position.z];
+ const s=sampleWeather(pos[0],pos[1],pos[2],t);
+ $('mBrief').textContent=s.dirText+' '+s.speed.toFixed(1)+' m/s';
+ $('mBadge').className=ops.level;$('mBadge').textContent=ops.levelText;
+ $('mZone').textContent=st?(st.code+' '+st.name+' · '+s.zone):s.zone;
+ $('mFactor').textContent=s.factorTag;
+ $('mWind').textContent=s.dirText+' '+s.speed.toFixed(1)+' m/s';
+ $('mGust').textContent=s.bft+'级 · 阵风 '+s.gust.toFixed(1)+' m/s';
+ $('mTemp').textContent=s.temp.toFixed(1)+' °C';
+ $('mRh').textContent='相对湿度 '+s.rh+'%';
+ $('mVis').textContent=s.vis>=1000?(s.vis/1000).toFixed(1)+' km':s.vis+' m';
+ $('mAgl').textContent=(st?'测站高度 ':'探针高度 ')+Math.round(s.agl)+' m';
+ $('mSalt').textContent=s.salt.toFixed(2);
+ $('mSaltLv').textContent=s.salt>.58?'高盐雾沉降':s.salt>.28?'中等海洋盐雾':'低内陆盐雾';
+ $('mSway').textContent='±'+ops.swayCm.toFixed(1)+' cm';
+ $('mLidar').textContent=ops.lidarM+' m · '+ops.sensorPct+'%';
+ $('mAgv').textContent=ops.agvPct+'%';
+ $('mAdvice').textContent=ops.advice;
+}
+weatherPresets.forEach((pr,i)=>{
+ const b=document.createElement('button');b.type='button';b.dataset.wp=i;b.textContent=pr.name;b.title=pr.note;
+ b.onclick=()=>applyWeatherPreset(i);$('mPresets').append(b);
+});
+const shortSt=['交接','桥顶','街谷','港池','城区'];
+weatherStations.forEach((st,i)=>{
+ const b=document.createElement('button');b.type='button';b.dataset.st=i;b.title=st.name+' · '+st.role;
+ b.innerHTML='<b>'+st.code+'</b>'+shortSt[i];b.onclick=()=>jumpStation(i);$('mStations').append(b);
+});
+$('meteoBtn').onclick=()=>toggleMeteo();
+$('meteoFold').onclick=()=>toggleMeteo();
+$('meteoExpand').onclick=()=>{if($('meteo').classList.contains('mini'))toggleMeteo(true)};
+for(const [id,fn] of [
+ ['sWind',v=>{W.wind10=+v}],
+ ['sDir',v=>{W.windDir=+v}],
+ ['sFog',v=>{W.seaFog=+v/100}],
+ ['sRain',v=>{W.rain=+v/100}]
+]){
+ $(id).oninput=e=>{fn(e.target.value);W.preset=-1;syncMeteoControls();updateMeteoUI(activeTime,evaluateOperations(activeTime));if(!$('ports').hidden)chart()};
+}
+$('tWind').onclick=()=>{W.showWind=!W.showWind;syncMeteoControls();if(!$('ports').hidden)chart()};
+$('tStation').onclick=()=>{W.showStations=!W.showStations;syncMeteoControls();if(!$('ports').hidden)chart()};
+toggleMeteo(innerWidth>860&&innerHeight>600);
+syncMeteoControls();
 function menu(open){$('ports').hidden=!open;$('port').setAttribute('aria-expanded',open)}
 $('port').onclick=()=>menu($('ports').hidden);
 document.addEventListener('pointerdown',e=>{if(!$('switcher').contains(e.target))menu(false)});
@@ -1104,6 +1758,7 @@ function chart(){
  c.font='bold 285px sans-serif';c.fillStyle='#284960';c.textAlign='center';
  for(const [a,b,n] of [[-320,383,'南岸'],[-490,-1570,'北岸'],[2150,-3200,'城区'],[-2870,-1125,'物流区'],[2450,560,'北 ↗']])c.fillText(n,a,b);
  c.fillStyle='#fff';c.fillText('前 湾',1760,-632);
+ drawWindChart(c,chartExtent);
  c.translate(clamp(camera.position.x,x+250,x+w-250),clamp(camera.position.z,z+250,z+d-250));c.rotate(heading);
  c.beginPath();c.moveTo(0,-264);c.lineTo(165,164);c.lineTo(0,95);c.lineTo(-165,164);c.closePath();c.fillStyle='#0061e2';c.strokeStyle='#fff';c.lineWidth=53;c.stroke();c.fill();c.restore()
 }
@@ -1119,7 +1774,7 @@ function panel(title,body){
 }
 $('close').onclick=()=>$('panel').close();
 $('panel').onclick=e=>{if(e.target===$('panel')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
-$('help').onclick=()=>panel('漫游操作',`<h3>移动和转向</h3><p>按住左下角方向键移动。电脑可用 <kbd>W A S D</kbd> 或方向键，按住 <kbd>Shift</kbd> 加速。按住鼠标左键拖动转向。</p><p>手机用左手控制方向，右手在屏幕右侧滑动转向，两手可以同时操作。</p><h3>调整高度</h3><p>右下角 ＋ / − 或 <kbd>E</kbd> / <kbd>Q</kbd> 升降。鼠标滚轮也可以调整高度。高度以码头地面为零点。</p><h3>快速定位</h3><p>点底部视角或按 <kbd>1</kbd> 至 <kbd>6</kbd>。自由飞行允许穿过模型，迷路时点「全景」复位。点「全港」或按 7 查看港池，按 8、9 直达北岸和铁路。点左上角「青岛港」展开地图，点图上任意位置即可飞往该处。</p>`);
+$('help').onclick=()=>panel('漫游操作',`<h3>移动和转向</h3><p>按住左下角方向键移动。电脑可用 <kbd>W A S D</kbd> 或方向键，按住 <kbd>Shift</kbd> 加速。按住鼠标左键拖动转向。</p><p>手机用左手控制方向，右手在屏幕右侧滑动转向，两手可以同时操作。</p><h3>调整高度</h3><p>右下角 ＋ / − 或 <kbd>E</kbd> / <kbd>Q</kbd> 升降。鼠标滚轮也可以调整高度。高度以码头地面为零点。</p><h3>快速定位</h3><p>点底部视角或按 <kbd>1</kbd> 至 <kbd>6</kbd>。自由飞行允许穿过模型，迷路时点「全景」复位。点「全港」或按 7 查看港池，按 8、9 直达北岸和铁路。点左上角「青岛港」展开地图，点图上任意位置即可飞往该处。</p><h3>港区微气象仿真</h3><p>点右上角「微气象」或按 <kbd>M</kbd> 展开微气象面板。漫游过程中探针会实时解算当前空间位置的局地风速、阵风、温湿度、能见度与盐雾指数。可切换四种典型海港天气工况，拖动滑条调节风速、风向、平流海雾与降雨强度，或点 <kbd>S1</kbd> 至 <kbd>S5</kbd> 飞往五处三维虚拟测站对比海陆与高度差异。</p>`);
 const link=(url,name)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+'</a>';
 $('info').onclick=()=>{
  panel('青岛港 · 前湾港区',`
@@ -1127,6 +1782,7 @@ $('info').onclick=()=>{
  <p>${link('https://www.google.com/maps/@36.011,120.218,13z/data=!3m1!1e3','Google 地图 · 卫星视图 ↗')}　${link('https://www.openstreetmap.org/#map=13/36.011/120.218','OpenStreetMap ↗')}</p>
  <h3>哪些来自地图</h3><p>岸线、道路、铁路和 ${region.houses.length.toLocaleString()} 个建筑轮廓来自 OpenStreetMap，其中 ${region.heightTags} 个带有高度或层数。其余楼高按类型估算，部分住宅和仓库按用地补建。林地起伏参考平滑后的高程数据，作业场地简化为平面。</p>
  <h3>岸桥下方的交接位</h3><p>前湾四期公开研究列出双小车岸桥。主小车将箱子放在局部交接架上，再由门架小车接走并降至无人运输车。可在「交接」视角观察。设备、船舶、箱位和作业均为示意，尺寸、位置和动画未经现场测绘。</p>
+ <h3>港区微气象与作业耦合</h3><p>场景内置百米至公里尺度的三维非均匀微气象参数化模型，结合海陆粗糙度、前湾港池狭管效应、高度幂律风切变、自动化箱区街谷遮挡以及港池低空平流海雾分布实时计算局地气象要素，并联动岸桥吊具受风微摆、AGV 限速与扭锁拆装工位激光雷达及双目相机有效视距评估。微气象数值属于遵循边界层规律的工程仿真示意，未接入气象台实时观测数据。</p>
  <p>${link('https://doi.org/10.3390/su14063419','设备配置 · 表 1')}　${link('https://doi.org/10.3390/jmse10091187','双小车交接流程')}</p>
  <p>© ${link('https://www.openstreetmap.org/copyright','OpenStreetMap contributors · ODbL')} · ${link('https://download.geofabrik.de/asia/china/shandong.html','Geofabrik 山东')}<br>${link('https://registry.opendata.aws/terrain-tiles/','Terrain Tiles · Mapzen / AWS')} · ${link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','高程来源与署名')}</p>`);
 };
@@ -1141,7 +1797,7 @@ const pairs=[
  {name:'岸桥走廊',photo:'https://subsites.chinadaily.com.cn/shandong/qingdao/att/20261116/1794810516098042530.jpg',source:'https://qingdao.chinadaily.com.cn/2026-11/16/c_1228375.htm',credit:'视觉中国 · 中国日报网 2026-11-16',fov:24,from:[-400,80,137],to:[-146,2,72],note:'青岛港同类场景。可比较岸桥、运输车道与堆场的相对位置。'},
 ];
 function showPair(i){
- const q=pairs[i];paired=true;pairIndex=i;anim=null;menu(false);resetInput();
+ const q=pairs[i];paired=true;pairIndex=i;activeStation=-1;syncStationBtns();anim=null;menu(false);resetInput();
  document.body.classList.add('split');$('duo').hidden=false;resize();
  $('pairTitle').textContent='青岛港'+' · 实景对照';
  $('presets').replaceChildren();
@@ -1165,9 +1821,14 @@ addEventListener('resize',resize);resize();buildSite();
 function followLink(){
  if(paired)leaveCompare(true);
  const hash=location.hash.slice(1).toLowerCase().replace(/[^a-z]/g,'');
- const routes={bay:6,north:7,rail:8,city:9,west:10,hill:11,handoff:5};
+ const routes={bay:6,north:7,rail:8,city:9,west:10,hill:11,handoff:5,wind:5,rain:4};
  jump(Object.hasOwn(routes,hash)?routes[hash]:0,false);
+ if(hash==='fog')applyWeatherPreset(1);
+ else if(hash==='wind')applyWeatherPreset(2);
+ else if(hash==='rain')applyWeatherPreset(3);
+ if(['weather','meteo','fog','wind','rain'].includes(hash))toggleMeteo(true);
  if(hash==='compare')showPair(0);
+ updateMeteoUI(activeTime,evaluateOperations(activeTime));
 }
 addEventListener('hashchange',followLink);followLink();
 message(mobile?'左手移动 · 右侧滑动转向':'WASD 移动 · 鼠标拖动转向');
