@@ -13,8 +13,10 @@ dialog.paper{border-radius:24px;width:min(92vw,480px);max-height:82dvh;padding:0
 @media(orientation:landscape) and (max-width:700px){#tip{display:none}#spots{left:54%}#spots button{min-width:42px}#pad{width:112px}}
 
 [hidden]{display:none!important}
-#meteoBtn,#compare{padding:0 11px;color:#0864ba}
-#meteoBtn.on{background:#e3f2ff;color:#005bbf}
+#lightBtn,#meteoBtn,#cycleBtn,#compare{padding:0 11px;color:#0864ba}
+#meteoBtn.on,#cycleBtn.on{background:#e3f2ff;color:#005bbf}
+#lightBtn.dusk{background:#fff1e2;color:#c2590a}
+#lightBtn.night{background:#122b49;color:#ffe28a}
 body.split{background:#0b2130}
 body.split :is(header,#shade,#pad,#height,#spots,#tip,#compass,#meteo,#cycle){display:none}
 body.split #view{inset:auto;left:calc(50% + 3px);top:50%;transform:translateY(-50%)}
@@ -32,15 +34,14 @@ body.split #view{inset:auto;left:calc(50% + 3px);top:50%;transform:translateY(-5
 #credits{bottom:max(32px,calc(21px + env(safe-area-inset-bottom)));font-size:13px}
 #presets{display:flex;gap:8px}#byline{text-align:center;color:#c7d9e5;line-height:1.8}#byline a,#photoStatus a{color:#9edbff}#photoStatus{padding:14% 7% 0}
 #duo i svg{width:16px;height:16px}
-@media(max-width:810px),(max-height:540px){#meteoBtn span,#compare span{display:none}#meteoBtn,#compare{padding:0}#duo button{padding:8px;font-size:12px}#credits{gap:4px}#byline{font-size:11px}#compareTop b{font-size:15px}#duo strong{font-size:11px;top:6px;left:6px;padding:3px 7px}#compareTop{top:calc(6px + env(safe-area-inset-top))}}
+@media(max-width:1120px){#meteoBtn span,#cycleBtn span,#compare span,#info span{display:none}#meteoBtn,#cycleBtn,#compare,#info{padding:0}}
+@media(max-width:810px),(max-height:540px){#lightBtn span,#meteoBtn span,#cycleBtn span,#compare span{display:none}#lightBtn,#meteoBtn,#cycleBtn,#compare{padding:0}#duo button{padding:8px;font-size:12px}#credits{gap:4px}#byline{font-size:11px}#compareTop b{font-size:15px}#duo strong{font-size:11px;top:6px;left:6px;padding:3px 7px}#compareTop{top:calc(6px + env(safe-area-inset-top))}}
 @media(orientation:portrait){#duo #real,#duo #virtual{left:0;right:auto;top:auto;width:100%;transform:none}#duo #real{bottom:calc(50% + 28px)}#duo #virtual,body.split #view{left:0;top:calc(50% - 22px);transform:none}#credits{justify-content:space-between;flex-wrap:wrap}#byline{order:3;width:100%}#compareTop{top:calc(10px + env(safe-area-inset-top))}}
-@media(max-width:430px){#tools button{min-width:31px}#port .brand{width:31px;height:31px}#port{gap:6px;padding:6px 8px}}
-@media(max-width:377px){#port{gap:4px;padding:6px}#port .brand{width:25px;height:25px}#tools button{min-width:29px}#tools i svg{width:17px}body{--gap:9px}}
-@media(max-width:364px){#port .brand{display:none}#tools button{min-width:28px}}
-@media(max-width:340px){#port .brand{display:none}#duo button{padding:6px}#presets{gap:3px}}
+@media(max-width:430px){#tools button{min-width:36px}#port .brand{width:28px;height:28px}#port{gap:6px;padding:6px 9px}}
+@media(max-width:377px){#port{gap:5px;padding:6px 8px}#port .brand{display:none}#tools button{min-width:34px}#tools i svg{width:18px}body{--gap:10px}}
+@media(max-width:340px){#port .brand{display:none}#tools button{min-width:32px}#duo button{padding:6px}#presets{gap:3px}}
 #spots button.active{transition:none}
-@media(orientation:portrait) and (max-width:385px){#tools button{min-width:29px}#port{gap:5px}}
-@media(orientation:portrait) and (max-width:357px){#port .brand{display:none}}
+@media(orientation:portrait) and (max-width:520px){#spots button.opt-spot{display:none}}
 @media (max-height:410px) and (orientation:landscape){#credits{bottom:18px}#byline{font-size:10px;line-height:1.4}}
 @media(max-width:1050px) and (min-width:811px){#spots button{padding:0 10px;gap:4px}}
 @media(orientation:portrait) and (max-width:610px){#spots button{min-width:0;padding:0 3px}}
@@ -56,8 +57,12 @@ header{z-index:4}
 #locations{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:5px}
 #ports button{padding:10px 8px;gap:5px;justify-content:flex-start;touch-action:pan-y;font-size:13px}
 #ports em{font:600 12px Arial;color:#0873df;background:#e5f2fe;border-radius:7px;padding:4px 6px}
+.ports-foot{display:none;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid #e1eaf1}
+.ports-foot button{justify-content:center;background:#eff6fc;color:#0b5ba8;padding:8px 6px;font-size:12px}
+.ports-foot i svg{width:16px;height:16px}
 @media(max-width:810px),(max-height:540px){#bay{padding:9px 11px;border-radius:13px;gap:5px;font-size:12px}#bay svg{width:16px}#switcher{gap:6px}#ports{max-height:calc(100dvh - 94px)}}
-@media(max-width:470px){#bay{position:absolute;top:calc(100% + 9px);left:0}#ports{z-index:1}#switcher:has(#ports:not([hidden])) #bay{visibility:hidden}}
+@media(max-width:680px),(max-height:500px){#bay,#info,#help,#full{display:none}#port small{display:none}.ports-foot{display:grid}}
+@media(max-height:500px) and (orientation:landscape){#compass,#tip{display:none}}
 @media(max-height:450px){#chart{display:none}#ports button{padding:6px}}
 
 #meteo{position:fixed;left:var(--gap);top:calc(var(--gap) + 72px + env(safe-area-inset-top));z-index:1;width:min(314px,calc(100vw - 2*var(--gap)));max-height:calc(100dvh - var(--gap) - var(--bottom) - 180px);padding:10px 12px;border-radius:18px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;font-size:12px;line-height:1.35;scrollbar-width:thin;scrollbar-color:#ffffff45 transparent;transition:opacity .18s}
@@ -81,10 +86,21 @@ body:has(#ports:not([hidden])) #meteo{opacity:0;pointer-events:none}
 #meteo.mini #meteoFold i svg{transform:rotate(180deg)}
 #meteoBody{display:grid;gap:8px;margin-top:8px}
 #meteoBody>*,.m-probe,.m-zone{min-width:0}
-.m-mode{display:grid;grid-template-columns:1.25fr 1.25fr .82fr .82fr;gap:4px}
+.m-mode{display:grid;grid-template-columns:1.3fr 1.3fr .85fr;gap:4px}
 .m-mode button{background:#ffffff14;border:1px solid #ffffff24;border-radius:9px;padding:5px 3px;font-size:11px;color:#e4f3fc;white-space:nowrap}
 .m-mode button.active{background:#0d9488;border-color:#5eead4;color:#fff}
 #mManualBtn.active{background:#1884ea;border-color:#7ad3ff}
+.m-light{background:#041e3080;border:1px solid #fbbf2442;border-radius:11px;padding:6px 8px;display:grid;gap:5px}
+.m-light-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.m-light-btns button{background:#ffffff14;border:1px solid #ffffff24;border-radius:8px;padding:4px 3px;font-size:11px;color:#e4f3fc;white-space:nowrap}
+.m-light-btns button.active{background:#d97706;border-color:#fcd34d;color:#fff}
+.m-light-btns button[data-lm=night].active{background:#2563eb;border-color:#93c5fd}
+.m-light-btns button[data-lm=auto].active{background:#0d9488;border-color:#5eead4}
+.m-light-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px}
+#mLightTime{font-size:10.5px;color:#fde68a;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sHour{width:100%;margin:0;accent-color:#f59e0b;height:14px;cursor:pointer;touch-action:pan-x}
+#mLampTag{font-style:normal;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:#ffffff18;color:#cbd5e1;white-space:nowrap}
+#mLampTag.on{background:#f59e0b38;color:#fde68a;border:1px solid #fbbf2466}
 .m-live{background:#04243480;border:1px solid #5eead44d;border-radius:11px;padding:6px 8px;display:grid;gap:4px}
 .m-live-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11px}
 .m-live-top b{color:#7af2e0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -117,9 +133,8 @@ body:has(#ports:not([hidden])) #meteo{opacity:0;pointer-events:none}
 .m-stations button{flex-direction:column;gap:1px;padding:4px 2px;font-size:10.5px;line-height:1.15}
 .m-stations button b{font-size:11px;color:#8be4ff}
 .m-stations button.active b{color:#fff}
-@media(max-width:810px),(max-height:540px){#meteo{top:calc(var(--gap) + 52px + env(safe-area-inset-top));z-index:2;max-height:calc(100dvh - var(--gap) - 68px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}#meteo:not(.mini),#cycle:not(.mini){z-index:3}}
-@media(max-width:470px){#meteo.mini{top:calc(var(--gap) + 52px + env(safe-area-inset-top));left:calc(var(--gap) + 74px);max-width:calc(100vw - 2*var(--gap) - 126px)}#meteo:not(.mini){top:calc(170px + env(safe-area-inset-top));left:var(--gap);width:calc(100vw - 2*var(--gap));max-height:calc(100dvh - 184px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
-@media(max-width:385px){#meteo.mini #mBadge{display:none}}
+@media(max-width:810px),(max-height:540px){#meteo.mini,#cycle.mini{display:none}#meteo{top:calc(var(--gap) + 52px + env(safe-area-inset-top));z-index:3;max-height:calc(100dvh - var(--gap) - 68px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+@media(max-width:520px){#meteo:not(.mini){left:var(--gap);right:var(--gap);width:auto;max-height:calc(100dvh - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.m-stations{display:none}}
 
 #cycle{position:fixed;right:var(--gap);top:calc(var(--gap) + 136px + env(safe-area-inset-top));z-index:1;width:min(266px,calc(100vw - 2*var(--gap)));max-height:calc(100dvh - var(--gap) - var(--bottom) - 274px);padding:9px 11px;border-radius:18px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;font-size:12px;line-height:1.35;scrollbar-width:thin;scrollbar-color:#ffffff45 transparent;transition:opacity .18s}
 #cycle button{touch-action:pan-y}
@@ -150,9 +165,8 @@ body:has(#ports:not([hidden])) #meteo{opacity:0;pointer-events:none}
 .c-ctrl{display:grid;grid-template-columns:repeat(4,1fr) 1.85fr;gap:3px}
 .c-views{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 @media(max-width:720px){body:has(#ports:not([hidden])) #cycle{opacity:0;pointer-events:none}}
-@media(max-width:810px),(max-height:540px){#cycle{top:calc(126px + env(safe-area-inset-top));z-index:2;max-height:calc(100dvh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
-@media(max-width:470px){#cycle.mini{top:calc(126px + env(safe-area-inset-top));right:var(--gap)}#cycle:not(.mini){top:calc(126px + env(safe-area-inset-top));left:var(--gap);right:var(--gap);width:auto;max-height:calc(100dvh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
-@media(max-width:385px){#cycle.mini #cClock{display:none}}
+@media(max-width:810px),(max-height:540px){#cycle{top:calc(var(--gap) + 52px + env(safe-area-inset-top));z-index:3;max-height:calc(100dvh - var(--gap) - 68px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+@media(max-width:520px){#cycle:not(.mini){left:var(--gap);right:var(--gap);width:auto}[data-spd="4"]{display:none}.c-ctrl{grid-template-columns:repeat(3,1fr) 1.85fr}}
 
 </style></head><body>
 <canvas id="view" aria-label="港口三维场景，拖动转向"></canvas>
@@ -162,8 +176,8 @@ body:has(#ports:not([hidden])) #meteo{opacity:0;pointer-events:none}
 <svg class="brand" width="44" height="44" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#006bde"/><path d="M9 29l6 5h18l6-5-15-5z" fill="white"/><path d="M14 24V13h21l4 4H19v6m5-10V8l10 5m-3 4v5" stroke="white" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 37q4-3 8 0t8 0 8 0 5 0" stroke="#85edff" stroke-width="2.7" stroke-linecap="round"/></svg>
 <span class="name"><b id="title">青岛港</b><small id="sub">前湾港区 · 自动化码头</small></span><i data-i="down"></i></button>
 <button id="bay" aria-label="前湾全港总览" title="全港总览 · 7"><i data-i="globe"></i>全港</button>
-<div id="ports" class="paper" hidden><canvas id="chart" width="620" height="344" aria-label="前湾港池示意图，点击飞往对应位置"></canvas><div id="locations"></div></div></div>
-<div id="tools" class="paper"><button id="meteoBtn" aria-label="微气象仿真" title="微气象仿真 · M" aria-expanded="true"><i data-i="wind"></i><span>微气象</span></button><button id="compare" aria-label="实景对照" title="实景对照"><i data-i="compare"></i><span>实景对照</span></button><button id="info" title="港口资料" aria-label="港口资料"><i data-i="book"></i><span>港口资料</span></button><button id="help" title="操作说明" aria-label="操作说明"><i data-i="help"></i></button><button id="full" title="全屏" aria-label="切换全屏"><i data-i="full"></i></button></div>
+<div id="ports" class="paper" hidden><canvas id="chart" width="620" height="344" aria-label="前湾港池示意图，点击飞往对应位置"></canvas><div id="locations"></div><div class="ports-foot"><button id="mInfo" type="button"><i data-i="book"></i>港口资料</button><button id="mHelp" type="button"><i data-i="help"></i>操作说明</button></div></div></div>
+<div id="tools" class="paper"><button id="lightBtn" aria-label="切换昼夜光照" title="昼夜光照切换 · N"><i data-i="sun"></i><span>昼夜</span></button><button id="meteoBtn" aria-label="微气象与昼夜" title="微气象与昼夜 · M" aria-expanded="true"><i data-i="wind"></i><span>微气象</span></button><button id="cycleBtn" aria-label="全港作业循环" title="全港作业循环 · L" aria-expanded="true"><i data-i="loop"></i><span>作业循环</span></button><button id="compare" aria-label="实景对照" title="实景对照"><i data-i="compare"></i><span>实景对照</span></button><button id="info" title="港口资料" aria-label="港口资料"><i data-i="book"></i><span>港口资料</span></button><button id="help" title="操作说明" aria-label="操作说明"><i data-i="help"></i></button><button id="full" title="全屏" aria-label="切换全屏"><i data-i="full"></i></button></div>
 </header>
 <div id="compass"><div id="needle"><b>北</b><svg viewBox="0 0 32 32"><path d="M16 1L22 16H10Z" fill="#ff614b"/><path d="M16 31L10 16H22Z" fill="white"/></svg></div></div>
 <aside id="meteo" class="glass" aria-label="港区微气象实时监测与调控">
@@ -177,8 +191,15 @@ body:has(#ports:not([hidden])) #meteo{opacity:0;pointer-events:none}
 <button id="mLiveBtn" type="button" title="接入青岛前湾真实观测与海况数据">真实实况</button>
 <button id="mManualBtn" type="button" class="active" title="手动设定风速、风向、海雾与降雨模拟">手动模拟</button>
 <button id="mRefresh" type="button" title="联网刷新青岛前湾最新气象实况">刷新</button>
-<button id="mImportBtn" type="button" title="导入本地 JSON 或 CSV 实测气象数据">导入</button>
-<input id="mFile" type="file" accept=".json,.csv,.txt" hidden>
+</div>
+<div class="m-light" aria-label="昼夜光照与港区照明">
+<div class="m-light-btns" role="group" aria-label="昼夜光照模式">
+<button type="button" data-lm="auto" class="active" title="按青岛真实时间或实况回放时刻自动渲染天色">实时</button>
+<button type="button" data-lm="day" title="手动切换为白天晴空光照">白天</button>
+<button type="button" data-lm="dusk" title="手动切换为黄昏余晖并开启港区灯光">黄昏</button>
+<button type="button" data-lm="night" title="手动切换为夜晚并点亮高杆灯、岸桥与车船灯光">夜晚</button>
+</div>
+<div class="m-light-row"><span id="mLightTime">10:30 白天</span><input id="sHour" type="range" min="0" max="23.75" step="0.25" value="10.5" aria-label="时刻调节"><em id="mLampTag">日间</em></div>
 </div>
 <div id="mLiveBar" class="m-live" hidden>
 <div class="m-live-top"><b id="mLiveSrc">Open-Meteo 青岛前湾</b><span id="mLiveCond">待获取</span></div>
@@ -303,7 +324,10 @@ camera.rotation.order='YXZ';
 let scene, sun, hemi, sea, sky, weatherFx, binSize=220, L, seed, frameJobs, batches, maps, shadowAt, night=false;
 const meteoUniforms={
  uMeteo:{value:new T.Vector4(0,0,0,0)},
- uWind:{value:new T.Vector4(-.125,0,-.992,5.8)}
+ uWind:{value:new T.Vector4(-.125,0,-.992,5.8)},
+ uSunDir:{value:new T.Vector3(-.58,.62,-.53).normalize()},
+ uDay:{value:new T.Vector4(1,0,0,0)},
+ uFogCol:{value:new T.Color(0xcfe3ed)}
 };
 T.Material.prototype.onBeforeCompile=s=>Object.assign(s.uniforms,meteoUniforms);
 const pi=Math.PI, rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -313,6 +337,117 @@ const treeGeo=new T.IcosahedronGeometry(.55,0);
 const basic=new T.MeshLambertMaterial(), glow=new T.MeshBasicMaterial();
 const dummy=new T.Object3D(), up=V(0,1,0);
 let originX=0,originZ=0;
+let nightLampData=[],nightGlowData=[],nightPoolData=[];
+let nightLampMesh=null,nightGlowMesh=null,nightPoolMesh=null,nightPointLights=[],nightGroups=[],cityNightMats=[],agvBeamMesh=null;
+let lightPoolTex=null,lightGlowTex=null,headBeamTex=null,glowStarGeo=null;
+function makeRadialTex(inner,mid,outer){
+ return paint(128,128,(c,w,h)=>{
+  const g=c.createRadialGradient(w/2,h/2,2,w/2,h/2,w/2);
+  g.addColorStop(0,inner);g.addColorStop(.38,mid);g.addColorStop(1,outer);
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+ });
+}
+function makeBeamTex(){
+ return paint(128,128,(c,w,h)=>{
+  const g=c.createLinearGradient(0,h/2,w,h/2);
+  g.addColorStop(0,'rgba(255,252,226,1)');
+  g.addColorStop(.38,'rgba(255,242,196,0.58)');
+  g.addColorStop(.72,'rgba(255,236,178,0.22)');
+  g.addColorStop(1,'rgba(255,232,165,0)');
+  c.fillStyle=g;
+  c.beginPath();c.moveTo(0,h*.36);c.lineTo(w,h*.04);c.lineTo(w,h*.96);c.lineTo(0,h*.64);c.closePath();c.fill();
+ });
+}
+function getGlowStarGeo(){
+ if(glowStarGeo)return glowStarGeo;
+ const pos=[],uvs=[],idx=[];
+ const addQuad=(ax,ay,az,bx,by,bz,cx,cy,cz,dx,dy,dz)=>{
+  const base=pos.length/3;
+  pos.push(ax,ay,az,bx,by,bz,cx,cy,cz,dx,dy,dz);
+  uvs.push(0,0,1,0,1,1,0,1);
+  idx.push(base,base+1,base+2,base,base+2,base+3);
+ };
+ addQuad(-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,.5,0);
+ addQuad(0,-.5,-.5,0,-.5,.5,0,.5,.5,0,.5,-.5);
+ addQuad(-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5);
+ const g=new T.BufferGeometry();
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));
+ g.setIndex(idx);
+ glowStarGeo=g;
+ return g;
+}
+function resetNightRegistry(){
+ nightLampData=[];nightGlowData=[];nightPoolData=[];
+ nightLampMesh=nightGlowMesh=nightPoolMesh=agvBeamMesh=null;
+ nightPointLights=[];nightGroups=[];cityNightMats=[];
+ if(!lightPoolTex)lightPoolTex=makeRadialTex('rgba(255,255,255,0.68)','rgba(255,245,220,0.22)','rgba(255,240,200,0)');
+ if(!lightGlowTex)lightGlowTex=makeRadialTex('rgba(255,255,255,0.95)','rgba(255,248,225,0.34)','rgba(255,240,200,0)');
+ if(!headBeamTex)headBeamTex=makeBeamTex();
+}
+function nightLamp(x,y,z,w,h,d,col,rot=0){
+ dummy.position.set(x+originX,y,z+originZ);dummy.scale.set(w,h,d);
+ if(typeof rot=='number')dummy.rotation.set(0,rot,0);else dummy.quaternion.copy(rot);
+ dummy.updateMatrix();
+ nightLampData.push({m:dummy.matrix.clone(),c:new T.Color(col)});
+}
+function nightGlow(x,y,z,size,col){
+ dummy.position.set(x+originX,y,z+originZ);dummy.scale.set(size,size,size);
+ dummy.rotation.set(0,0,0);dummy.updateMatrix();
+ nightGlowData.push({m:dummy.matrix.clone(),c:new T.Color(col)});
+}
+function nightPool(x,y,z,rx,rz,col,rot=0){
+ dummy.position.set(x+originX,y,z+originZ);dummy.scale.set(rx,rz,1);
+ dummy.rotation.set(-pi/2,rot,0,'YXZ');dummy.updateMatrix();
+ nightPoolData.push({m:dummy.matrix.clone(),c:new T.Color(col)});
+}
+function flushNightLights(){
+ if(nightLampData.length){
+  const mat=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0});
+  nightLampMesh=new T.InstancedMesh(boxGeo,mat,nightLampData.length);
+  nightLampData.forEach((d,i)=>{nightLampMesh.setMatrixAt(i,d.m);nightLampMesh.setColorAt(i,d.c)});
+  nightLampMesh.visible=false;nightLampMesh.frustumCulled=false;scene.add(nightLampMesh);
+ }
+ if(nightGlowData.length){
+  const mat=new T.MeshBasicMaterial({map:lightGlowTex,color:0xffffff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
+  nightGlowMesh=new T.InstancedMesh(getGlowStarGeo(),mat,nightGlowData.length);
+  nightGlowData.forEach((d,i)=>{nightGlowMesh.setMatrixAt(i,d.m);nightGlowMesh.setColorAt(i,d.c)});
+  nightGlowMesh.visible=false;nightGlowMesh.frustumCulled=false;scene.add(nightGlowMesh);
+ }
+ if(nightPoolData.length){
+  const mat=new T.MeshBasicMaterial({map:lightPoolTex,color:0xffffff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
+  nightPoolMesh=new T.InstancedMesh(new T.PlaneGeometry(1,1),mat,nightPoolData.length);
+  nightPoolData.forEach((d,i)=>{nightPoolMesh.setMatrixAt(i,d.m);nightPoolMesh.setColorAt(i,d.c)});
+  nightPoolMesh.visible=false;nightPoolMesh.frustumCulled=false;scene.add(nightPoolMesh);
+ }
+ const pts=[
+  [-25.3,18.5,10.4,0xdcf4ff,65,85,1.25],
+  [-25.3,30,36,0xffe4ad,95,145,1.3],
+  [-88.55,30,36,0xffe4ad,80,135,1.3],
+  [37.95,30,36,0xffe4ad,80,135,1.3],
+  [19.5,31,94,0xffd78c,115,175,1.25],
+  [-58.5,31,94,0xffd78c,105,165,1.25],
+  [97.5,31,94,0xffd78c,105,165,1.25],
+  [0,24,132,0xffe9bd,85,130,1.3]
+ ];
+ for(const [x,y,z,col,baseInt,dist,decay] of pts){
+  const pl=new T.PointLight(col,0,dist,decay);
+  pl.position.set(x,y,z);pl.visible=false;pl.userData.baseInt=baseInt;
+  scene.add(pl);nightPointLights.push(pl);
+ }
+}
+function applyNightLighting(lampAmt){
+ const on=lampAmt>.02;
+ if(nightLampMesh){nightLampMesh.visible=on;nightLampMesh.material.opacity=Math.min(1,lampAmt*1.12)}
+ if(nightGlowMesh){nightGlowMesh.visible=on;nightGlowMesh.material.opacity=lampAmt*.88}
+ if(nightPoolMesh){nightPoolMesh.visible=on;nightPoolMesh.material.opacity=lampAmt*.56}
+ if(agvBeamMesh){agvBeamMesh.visible=on;agvBeamMesh.material.opacity=lampAmt*.86}
+ if(typeof roadHeadBeamMesh!=='undefined'&&roadHeadBeamMesh){roadHeadBeamMesh.visible=on;roadHeadBeamMesh.material.opacity=lampAmt*.84}
+ if(typeof trainLampMesh!=='undefined'&&trainLampMesh){trainLampMesh.visible=on;trainLampMesh.material.opacity=Math.min(1,lampAmt*1.1)}
+ for(const g of nightGroups)g.visible=on;
+ for(const m of cityNightMats)m.emissiveIntensity=lampAmt*1.18;
+ for(const pl of nightPointLights){pl.visible=on;pl.intensity=pl.userData.baseInt*lampAmt}
+}
 function instance(x,y,z,w,h,d,col,rot=0,type='box'){
  const id=type+'_'+Math.floor((x+originX)/binSize)+'_'+Math.floor((z+originZ)/binSize);
  let b=batches.get(id);
@@ -382,6 +517,9 @@ const shaderVert='varying vec3 wp;void main(){vec4 p=modelMatrix*vec4(position,1
 const edgeGL=`
 uniform vec4 uMeteo;
 uniform vec4 uWind;
+uniform vec3 uSunDir;
+uniform vec4 uDay;
+uniform vec3 uFogCol;
 float edge(vec2 p){vec2 a=abs(p+vec2(0.,600.));return smoothstep(-1350.,-15.,max(a.x-5400.,a.y-4600.));}
 float hashM(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noiseM(vec2 p){
@@ -415,7 +553,7 @@ T.ShaderChunk.fog_vertex+='\nwFogPos=cameraPosition+mvPosition.xyz*mat3(viewMatr
 T.ShaderChunk.fog_pars_fragment+='\nvarying vec3 wFogPos;'+edgeGL+'\n';
 T.ShaderChunk.fog_fragment=T.ShaderChunk.fog_fragment.replace(
  'gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );',
- 'if(uMeteo.z>.01&&wFogPos.y<.55){float fv=1.-abs(normalize(cameraPosition-wFogPos).y);gl_FragColor.rgb=gl_FragColor.rgb*(1.-.16*uMeteo.z)+vec3(.06,.085,.105)*uMeteo.z*pow(clamp(fv,0.,1.),3.);}\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, max(max(fogFactor,seaMist(wFogPos)),edge(wFogPos.xz)) );'
+ 'if(uMeteo.z>.01&&wFogPos.y<.55){float fv=1.-abs(normalize(cameraPosition-wFogPos).y);float wf=mix(1.,.28,uDay.z);gl_FragColor.rgb=gl_FragColor.rgb*(1.-.16*uMeteo.z)+vec3(.06,.085,.105)*wf*uMeteo.z*pow(clamp(fv,0.,1.),3.);}\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, max(max(fogFactor,seaMist(wFogPos)),edge(wFogPos.xz)) );'
 );
 const noiseGL=`${edgeGL}
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
@@ -434,23 +572,45 @@ function environment(){
  const S=Math.min(renderer.capabilities.maxTextureSize,mobile?2048:4096);sun.shadow.mapSize.set(S,S);sun.shadow.normalBias=.12;sun.shadow.bias=-.00025;
  Object.assign(sun.shadow.camera,{left:-230,right:230,top:230,bottom:-230,near:10,far:1200});
  sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);shadowAt=V(9999,0,0);
- sky=mesh(new T.SphereGeometry(24500,48,24),new T.ShaderMaterial({uniforms:{uMeteo:meteoUniforms.uMeteo,uWind:meteoUniforms.uWind},side:T.BackSide,depthWrite:false,vertexShader:shaderVert,
+ sky=mesh(new T.SphereGeometry(24500,48,24),new T.ShaderMaterial({uniforms:{uMeteo:meteoUniforms.uMeteo,uWind:meteoUniforms.uWind,uSunDir:meteoUniforms.uSunDir,uDay:meteoUniforms.uDay,uFogCol:meteoUniforms.uFogCol},side:T.BackSide,depthWrite:false,vertexShader:shaderVert,
  fragmentShader:`varying vec3 wp;${noiseGL}
  void main(){
   vec3 dir=normalize(wp-cameraPosition);float h=max(0.,dir.y);
   float ov=clamp(uWind.y,0.,1.);
-  vec3 hz=mix(vec3(.81,.89,.93),vec3(.74,.79,.83),ov);
-  vec3 zn=mix(vec3(.18,.55,.85),vec3(.46,.55,.63),ov*.88);
+  float dA=uDay.x,duA=uDay.y,nA=uDay.z;
+  vec3 hzDay=mix(vec3(.81,.89,.93),vec3(.74,.79,.83),ov);
+  vec3 znDay=mix(vec3(.18,.55,.85),vec3(.46,.55,.63),ov*.88);
+  vec3 hzDusk=mix(vec3(.96,.53,.29),vec3(.55,.37,.33),ov*.82);
+  vec3 znDusk=mix(vec3(.15,.23,.46),vec3(.24,.26,.34),ov*.78);
+  vec3 hzNight=mix(vec3(.026,.050,.102),vec3(.048,.064,.098),ov*.7);
+  vec3 znNight=mix(vec3(.008,.018,.046),vec3(.024,.034,.056),ov*.75);
+  float wSum=max(.001,dA+duA+nA);
+  vec3 hz=(hzDay*dA+hzDusk*duA+hzNight*nA)/wSum;
+  vec3 zn=(znDay*dA+znDusk*duA+znNight*nA)/wSum;
   vec3 c=mix(hz,zn,pow(min(h*1.65,1.),.66));
+  float s=max(dot(dir,normalize(uSunDir)),0.);
+  c+=vec3(.34,.14,.04)*duA*pow(s,3.2)*(1.-h*.65)*(1.-ov*.72);
   vec2 drift=uWind.xz*uMeteo.w*(.004+.0012*uWind.w);
   vec2 p=dir.xz/(h+.046)*vec2(1.25,2.25)-drift;float a=fbm(p)*.78+fbm(p*4.)*.22;
-  vec3 cloudCol=mix(vec3(1.,.996,.967),vec3(.78,.82,.86),ov*.85);
-  c=mix(c,cloudCol,smoothstep(.49-.22*ov,.73-.14*ov,a)*smoothstep(.012,.16,h)*(.93+.05*ov));
-  float s=max(dot(dir,normalize(vec3(-.58,.62,-.53))),0.);
-  c+=(vec3(.16,.12,.06)*pow(s,9.)+vec3(.7)*pow(s,470.))*(1.-ov*.86);
+  vec3 clDay=mix(vec3(1.,.996,.967),vec3(.78,.82,.86),ov*.85);
+  vec3 clDusk=mix(vec3(1.,.66,.40),vec3(.45,.34,.32),ov*.8);
+  vec3 clNight=mix(vec3(.085,.125,.195),vec3(.075,.095,.135),ov*.7);
+  vec3 cloudCol=(clDay*dA+clDusk*duA+clNight*nA)/wSum;
+  float clMask=smoothstep(.49-.22*ov,.73-.14*ov,a)*smoothstep(.012,.16,h)*(.93+.05*ov);
+  c=mix(c,cloudCol,clMask*(1.-.45*nA));
+  vec3 sunHalo=mix(vec3(.16,.12,.06),vec3(.56,.24,.07),duA)*pow(s,mix(9.,5.5,duA))+mix(vec3(.7),vec3(1.,.80,.46),duA)*pow(s,380.);
+  c+=sunHalo*(1.-ov*.86)*clamp(dA+duA*1.15,0.,1.)*smoothstep(-.06,.04,uSunDir.y);
+  if(nA>.04){
+   vec3 mDir=normalize(vec3(.46,.52,.72));
+   float ms=max(dot(dir,mDir),0.);
+   c+=(vec3(.09,.13,.21)*pow(ms,14.)+vec3(.58,.66,.80)*pow(ms,620.))*nA*(1.-ov*.88);
+   vec2 sp=dir.xz/(h+.22)*220.;
+   float st=step(.9962,hash(floor(sp)))*smoothstep(.12,.42,h);
+   c+=vec3(.75,.84,1.)*st*nA*(1.-ov*.92)*(1.-clMask*.85);
+  }
   gl_FragColor=vec4(c,1.);
  }`}));
- sea=mesh(new T.PlaneGeometry(40000,40000),new T.ShaderMaterial({uniforms:{time:{value:0},mist:{value:0},reflection:{value:reflected.texture},screenSize:{value:reflectionSize},uMeteo:meteoUniforms.uMeteo,uWind:meteoUniforms.uWind},vertexShader:shaderVert,
+ sea=mesh(new T.PlaneGeometry(40000,40000),new T.ShaderMaterial({uniforms:{time:{value:0},mist:{value:0},reflection:{value:reflected.texture},screenSize:{value:reflectionSize},uMeteo:meteoUniforms.uMeteo,uWind:meteoUniforms.uWind,uSunDir:meteoUniforms.uSunDir,uDay:meteoUniforms.uDay,uFogCol:meteoUniforms.uFogCol},vertexShader:shaderVert,
  fragmentShader:`varying vec3 wp;uniform float time,mist;uniform sampler2D reflection;uniform vec2 screenSize;${noiseGL}
  void main(){
   vec3 eye=cameraPosition-wp;float d=length(eye);vec3 v=normalize(eye);
@@ -459,25 +619,36 @@ function environment(){
   float a=fbm(p*vec2(.22,.6)-wf*.85);
   float b=fbm(p*vec2(.8,2.7)-wf*1.65);
   float w=a*.65+b*.35;float r=fbm(p*.024);
+  float dA=uDay.x,duA=uDay.y,nA=uDay.z,wSum=max(.001,dA+duA+nA);
   vec3 base=mix(vec3(.047,.37,.49),vec3(.126,.62,.68),.18+.6*r);
   float ov=clamp(uWind.y,0.,1.);
   base=mix(base,vec3(.24,.36,.42),ov*.42);
-  base=mix(base,mix(vec3(.51,.73,.81),vec3(.68,.75,.79),ov),.54*pow(1.-v.y,3.));
+  vec3 duskWater=mix(vec3(.09,.15,.24),vec3(.25,.20,.24),.25+.4*r);
+  vec3 nightWater=mix(vec3(.012,.038,.070),vec3(.024,.062,.104),.2+.5*r);
+  base=(base*dA+duskWater*duA+nightWater*nA)/wSum;
+  vec3 fresDay=mix(vec3(.51,.73,.81),vec3(.68,.75,.79),ov);
+  vec3 fresDusk=mix(vec3(.88,.50,.32),vec3(.45,.34,.34),ov*.8);
+  vec3 fresNight=vec3(.07,.12,.21);
+  vec3 fres=(fresDay*dA+fresDusk*duA+fresNight*nA)/wSum;
+  base=mix(base,fres,.54*pow(1.-v.y,3.));
   float fade=1.-smoothstep(90.,620.,d);
   float chop=clamp(.72+.28*wsp,0.65,1.65);
-  base+=(w-.5)*(.19+.23*fade)*chop;
+  base+=(w-.5)*(.19+.23*fade)*chop*mix(1.,.28,nA);
   float capThr=clamp(.72-.014*uWind.w,.51,.74);
-  base+=smoothstep(capThr,capThr+.17,w)*(.18+.52*fade)*clamp(uWind.w/6.5,.3,2.1);
-  base+=pow(max(0.,dot(reflect(-v,normalize(vec3((b-.5)*.32*chop,1.,(a-.5)*.45*chop))),normalize(vec3(-.58,.62,-.53)))),75.)*.56*(1.-ov*.78);
+  base+=smoothstep(capThr,capThr+.17,w)*(.18+.52*fade)*clamp(uWind.w/6.5,.3,2.1)*mix(1.,.3,nA);
+  vec3 nrm=normalize(vec3((b-.5)*.32*chop,1.,(a-.5)*.45*chop));
+  vec3 specDir=nA>.5?normalize(vec3(.46,.52,.72)):normalize(vec3(uSunDir.x,max(.12,uSunDir.y),uSunDir.z));
+  vec3 specCol=(vec3(1.,.96,.88)*dA+vec3(1.,.58,.24)*duA*1.35+vec3(.38,.52,.78)*nA*.45)/wSum;
+  base+=specCol*pow(max(0.,dot(reflect(-v,nrm),specDir)),mix(75.,42.,duA))*.62*(1.-ov*.78);
   vec2 screen=gl_FragCoord.xy/screenSize;
   vec2 coord=vec2(screen.x,1.-screen.y)+vec2(a-.5,w-.5)*vec2(.025,.095);
   vec3 mirror=pow(texture2D(reflection,clamp(coord,0.,1.)).rgb,vec3(.455));
   float hull=length(vec2(max(abs(p.x)-100.,0.)*.64,p.y+25.))-21.;
-  base=mix(base,mirror,(.11+.27*(1.-v.y)+.12*exp(-abs(hull)*.062))*(1.-smoothstep(220.,450.,cameraPosition.y)));
+  float refW=(.11+.27*(1.-v.y)+.12*exp(-abs(hull)*.062)+.16*uDay.w)*(1.-smoothstep(220.,450.,cameraPosition.y));
+  base=mix(base,mirror,clamp(refW,0.,.62));
   base*=1.-.32*exp(-abs(p.y)*.3)*(1.-smoothstep(1000.,1070.,abs(p.x)))-.36*exp(-abs(hull)*.16);
-  base+=smoothstep(.48,.74,b)*exp(-abs(hull)*.95)*.35;
-  vec3 fogCol=mix(vec3(.81,.89,.93),vec3(.75,.80,.84),ov);
-  gl_FragColor=vec4(mix(base,fogCol,max(max(edge(wp.xz),seaMist(wp)),1.-exp(-mist*mist*d*d))),1.);
+  base+=smoothstep(.48,.74,b)*exp(-abs(hull)*.95)*.35*mix(1.,.35,nA);
+  gl_FragColor=vec4(mix(base,uFogCol,max(max(edge(wp.xz),seaMist(wp)),1.-exp(-mist*mist*d*d))),1.);
  }`}),0,-3,0);sea.rotation.x=-pi/2;
 }
 function renderFrame(t){
@@ -491,9 +662,14 @@ function renderFrame(t){
  sky.position.copy(camera.position);
  sea.material.uniforms.time.value=t;
  const aim=camera.getWorldDirection(new T.Vector3()).multiplyScalar(Math.min(camera.position.y*1.75,210)).add(camera.position);
- if(Math.hypot(aim.x-shadowAt.x,aim.z-shadowAt.z)>74){
+ const sDir=meteoUniforms.uSunDir.value;
+ const sunKey=Math.round(sDir.x*10)+'_'+Math.round(sDir.z*10)+(night?'N':'D');
+ if(Math.hypot(aim.x-shadowAt.x,aim.z-shadowAt.z)>74||sun.userData.sunKey!==sunKey){
+  sun.userData.sunKey=sunKey;
   shadowAt.copy(aim);shadowAt.y=0;sun.target.position.copy(shadowAt);
-  sun.position.copy(shadowAt).add(V(-310,430,-245));renderer.shadowMap.needsUpdate=true;
+  const sx=night?.46:sDir.x,sy=night?.56:Math.max(.26,sDir.y),sz=night?.72:sDir.z;
+  const sn=Math.hypot(sx,sy,sz)||1;
+  sun.position.copy(shadowAt).add(V(sx/sn*580,sy/sn*580,sz/sn*580));renderer.shadowMap.needsUpdate=true;
  }
  mirrorWater(t);renderer.render(scene,camera);
 }
@@ -511,6 +687,105 @@ const W={
  showWind:true,showStations:true,
  trafficTime:0,craneTime:0,agvFactor:1,craneFactor:1
 };
+const LGT={
+ mode:'auto',
+ hour:10.5,
+ manualHour:10.5,
+ dayAmt:1,duskAmt:0,nightAmt:0,lampAmt:0,
+ sunElev:0.75,
+ label:'白天'
+};
+const LIGHT_PRESETS={day:10.5,dusk:17.82,night:21.5};
+function getQingdaoHour(){
+ const d=new Date();
+ return ((d.getUTCHours()+8)%24)+d.getUTCMinutes()/60+d.getUTCSeconds()/3600;
+}
+function parseLiveHour(str){
+ const m=String(str||'').match(/(\d{1,2}):(\d{2})/);
+ if(!m)return null;
+ const h=+m[1],mn=+m[2];
+ return Number.isFinite(h)&&h>=0&&h<=24?((h%24)+mn/60):null;
+}
+function fmtHour(h){
+ const t=(((+h||0)%24)+24)%24;
+ const hh=Math.floor(t),mm=Math.floor((t-hh)*60);
+ return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+}
+function smooth01(a,b,x){
+ const t=Math.max(0,Math.min(1,(x-a)/(b-a)));
+ return t*t*(3-2*t);
+}
+function setLightMode(mode,customHour=null){
+ if(mode==='auto'){
+  LGT.mode='auto';
+ }else if(mode==='day'||mode==='dusk'||mode==='night'){
+  LGT.mode=mode;
+  LGT.manualHour=LIGHT_PRESETS[mode];
+ }else{
+  LGT.mode='custom';
+  LGT.manualHour=(((+customHour||0)%24)+24)%24;
+ }
+ if(typeof stepWeather==='function')stepWeather(0,typeof activeTime==='number'?activeTime:0);
+ if(typeof syncLightUI==='function')syncLightUI();
+}
+function evaluateLighting(overcast){
+ const forceDay=typeof paired!=='undefined'&&paired;
+ let hr=LGT.manualHour;
+ if(forceDay){
+  hr=LIGHT_PRESETS.day;
+ }else if(LGT.mode==='auto'){
+  const scrubbingLive=W.mode==='live'&&W.liveSeries.length>1&&W.liveIndex>=0&&W.liveIndex<W.liveSeries.length-1;
+  const parsed=scrubbingLive?parseLiveHour(W.liveTime):null;
+  hr=parsed!==null?parsed:getQingdaoHour();
+ }
+ LGT.hour=hr;
+ const lat=36*pi/180,ha=(hr-12.1)*pi/12;
+ const sinE=Math.max(-1,Math.min(1,Math.cos(lat)*Math.cos(ha)));
+ const elev=Math.asin(sinE);
+ const elDeg=elev*180/pi;
+ const cosE=Math.max(.001,Math.cos(elev));
+ const az=Math.atan2(-Math.sin(ha)/cosE,-Math.sin(lat)*Math.cos(ha)/cosE);
+ const locRad=az-region.bearing*pi/180;
+ meteoUniforms.uSunDir.value.set(Math.cos(elev)*Math.cos(locRad),Math.sin(elev),Math.cos(elev)*Math.sin(locRad)).normalize();
+ const dayAmt=smooth01(1,16,elDeg);
+ const nightAmt=smooth01(3,-8,elDeg);
+ const duskAmt=smooth01(0,1,1-Math.abs(elDeg-2.5)/10.5);
+ const lampAmt=forceDay?0:smooth01(9.5,-2,elDeg);
+ LGT.sunElev=elev;
+ LGT.dayAmt=dayAmt;LGT.duskAmt=duskAmt;LGT.nightAmt=nightAmt;LGT.lampAmt=lampAmt;
+ LGT.label=elDeg>=12?'白天':elDeg>=-6?(hr<12?'清晨':'黄昏'):'夜晚';
+ night=nightAmt>.55;
+ meteoUniforms.uDay.value.set(dayAmt,duskAmt,nightAmt,lampAmt);
+ const wSum=Math.max(.001,dayAmt+duskAmt+nightAmt);
+ const fDayR=.81-.06*overcast,fDayG=.89-.09*overcast,fDayB=.93-.09*overcast;
+ const fDuskR=.86-.32*overcast,fDuskG=.51-.18*overcast,fDuskB=.34-.05*overcast;
+ const fNgtR=.026+.022*overcast,fNgtG=.050+.014*overcast,fNgtB=.102-.004*overcast;
+ const fogR=(fDayR*dayAmt+fDuskR*duskAmt+fNgtR*nightAmt)/wSum;
+ const fogG=(fDayG*dayAmt+fDuskG*duskAmt+fNgtG*nightAmt)/wSum;
+ const fogB=(fDayB*dayAmt+fDuskB*duskAmt+fNgtB*nightAmt)/wSum;
+ meteoUniforms.uFogCol.value.setRGB(fogR,fogG,fogB);
+ if(scene&&scene.fog){scene.fog.color.setRGB(fogR,fogG,fogB);scene.background.setRGB(fogR,fogG,fogB)}
+ if(sun){
+  const sR=(1.0*dayAmt+1.0*duskAmt+.48*nightAmt)/wSum;
+  const sG=(.94*dayAmt+.58*duskAmt+.65*nightAmt)/wSum;
+  const sB=(.85*dayAmt+.30*duskAmt+.86*nightAmt)/wSum;
+  sun.color.setRGB(sR,sG,sB);
+  const baseI=(2.35*dayAmt+1.68*duskAmt+.36*nightAmt)/wSum;
+  sun.intensity=baseI*(1-.46*overcast);
+ }
+ if(hemi){
+  const hTopR=(1.0*dayAmt+.58*duskAmt+.16*nightAmt)/wSum;
+  const hTopG=(.98*dayAmt+.52*duskAmt+.26*nightAmt)/wSum;
+  const hTopB=(1.0*dayAmt+.72*duskAmt+.42*nightAmt)/wSum;
+  const hBotR=(.73*dayAmt+.25*duskAmt+.08*nightAmt)/wSum;
+  const hBotG=(.78*dayAmt+.21*duskAmt+.13*nightAmt)/wSum;
+  const hBotB=(.86*dayAmt+.28*duskAmt+.20*nightAmt)/wSum;
+  hemi.color.setRGB(hTopR,hTopG,hTopB);
+  hemi.groundColor.setRGB(hBotR,hBotG,hBotB);
+  hemi.intensity=((1.75*dayAmt+.96*duskAmt+.58*nightAmt)/wSum)*(1-.14*overcast);
+ }
+ if(typeof applyNightLighting==='function')applyNightLighting(lampAmt);
+}
 const PORT_LAT=36.011,PORT_LON=120.218;
 const LIVE_FALLBACK={
  source:'离线实测快照 · 青岛前湾 (2026-12-19)',
@@ -662,78 +937,6 @@ async function fetchLiveWeather(force=false){
   applyLiveRecord(W.liveSeries[W.liveSeries.length-1],W.liveSeries.length-1);
   return false;
  }
-}
-function pickField(obj,keys){
- for(const k of keys){
-  for(const ok of Object.keys(obj)){
-   if(ok.toLowerCase().trim()===k.toLowerCase())return obj[ok];
-  }
- }
- return undefined;
-}
-function normalizeRecord(raw,idx){
- const num=(keys,def=NaN)=>{const v=pickField(raw,keys);if(v===undefined||v===''||v===null)return def;const n=+v;return Number.isFinite(n)?n:def};
- const time=pickField(raw,['time','timestamp','datetime','date','时间','时刻'])||('记录 #'+(idx+1));
- const visRaw=num(['visibility','vis','能见度','能见度m','vis_m'],NaN);
- const visKm=num(['vis_km','能见度km'],NaN);
- const vis=Number.isFinite(visRaw)?(visRaw>0&&visRaw<=40?visRaw*1000:visRaw):(Number.isFinite(visKm)?visKm*1000:10000);
- const precip=num(['precipitation','precip','rain','降水量','降雨','降雨量'],0);
- const snowfall=num(['snowfall','snow','降雪','降雪量'],0);
- return {
-  time:String(time).replace('T',' ').slice(0,18),
-  windSpeed:num(['wind_speed_10m','wind_speed','windspeed','wind','风速','风速ms'],5),
-  windDir:num(['wind_direction_10m','wind_dir','winddirection','dir','风向','风向度'],135),
-  gusts:num(['wind_gusts_10m','gusts','gust','阵风'],NaN),
-  temp:num(['temperature_2m','temperature','temp','气温','温度'],16),
-  rh:num(['relative_humidity_2m','rh','humidity','湿度','相对湿度'],70),
-  vis,
-  cloudCover:num(['cloud_cover','cloudcover','cloud','云量'],35),
-  precip,rain:snowfall>0?0:precip,snowfall,
-  wmo:num(['weather_code','wmo','天气代码'],snowfall>0?71:precip>0?61:vis<1000?45:2),
-  pressure:num(['surface_pressure','pressure','气压'],NaN),
-  waveHeight:num(['wave_height','wave','浪高'],NaN),
-  seaTemp:num(['sea_surface_temperature','sst','海温'],NaN)
- };
-}
-function importWeatherFile(text,filename='实测文件'){
- const raw=String(text||'').trim();
- if(!raw)return {ok:false,msg:'文件内容为空'};
- let rows=[];
- try{
-  if(raw.startsWith('{')||raw.startsWith('[')){
-   const parsed=JSON.parse(raw);
-   if(Array.isArray(parsed))rows=parsed;
-   else if(parsed.hourly&&Array.isArray(parsed.hourly.time)){
-    const h=parsed.hourly;
-    for(let i=0;i<h.time.length;i++){
-     const o={};
-     for(const k of Object.keys(h))o[k]=h[k][i];
-     rows.push(o);
-    }
-   }else if(parsed.current&&typeof parsed.current==='object')rows=[parsed.current];
-   else if(Array.isArray(parsed.data))rows=parsed.data;
-   else if(Array.isArray(parsed.records))rows=parsed.records;
-   else rows=[parsed];
-  }else{
-   const lines=raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
-   if(lines.length<2)return {ok:false,msg:'CSV 至少需要表头与一行数据'};
-   const sep=lines[0].includes('\t')?'\t':',';
-   const hdr=lines[0].replace(/^\uFEFF/,'').split(sep).map(s=>s.trim().replace(/^"|"$/g,''));
-   for(let i=1;i<lines.length;i++){
-    const cols=lines[i].split(sep).map(s=>s.trim().replace(/^"|"$/g,''));
-    const o={};
-    hdr.forEach((k,j)=>{if(k)o[k]=cols[j]});
-    rows.push(o);
-   }
-  }
- }catch{return {ok:false,msg:'未能解析 JSON 或 CSV 格式'}}
- const series=rows.slice(0,240).map((r,i)=>normalizeRecord(r,i));
- if(!series.length)return {ok:false,msg:'未找到有效气象记录'};
- W.liveSeries=series;
- W.liveSource='本地实测 · '+filename;
- W.liveStatus='imported';
- applyLiveRecord(series[series.length-1],series.length-1);
- return {ok:true,count:series.length};
 }
 const weatherPresets=[
  {name:'晴朗海风',wind10:5.8,windDir:135,seaFog:.06,rain:0,note:'日常东南海风，能见度良好，岸桥双小车交接与扭锁作业正常。'},
@@ -1050,11 +1253,7 @@ function stepWeather(dt,t){
  const seaForce=W.mode==='live'&&W.waveHeight!==null?Math.max(W.wind10,W.waveHeight*6.2):W.wind10;
  meteoUniforms.uMeteo.value.set(W.seaFog,precipVis,wetApron,t);
  meteoUniforms.uWind.value.set(bvx,overcast,bvz,seaForce);
- const fogR=.81-.06*overcast,fogG=.89-.09*overcast,fogB=.93-.09*overcast;
- scene.fog.color.setRGB(fogR,fogG,fogB);
- scene.background.setRGB(fogR,fogG,fogB);
- if(sun)sun.intensity=2.35*(1-.46*overcast);
- if(hemi)hemi.intensity=1.75*(1-.14*overcast);
+ evaluateLighting(overcast);
  const showOverlay=typeof paired==='undefined'||!paired;
  weatherFx.visible=showOverlay;
  if(stationGroup){
@@ -1121,7 +1320,7 @@ function stepWeather(dt,t){
   }
  }
  meteoClock+=dt;
- if(meteoClock>.12&&typeof updateMeteoUI==='function'){meteoClock=0;updateMeteoUI(t,ops)}
+ if(meteoClock>.12){meteoClock=0;if(typeof updateMeteoUI==='function')updateMeteoUI(t,ops);if(typeof syncLightUI==='function')syncLightUI()}
 }
 function drawWindChart(c,extent){
  if(!W.showWind)return;
@@ -1271,9 +1470,18 @@ function ship(x,z,main=true){
   for(let s of [-1,1]){
    box(bx,17.5+j*2.6,s*11.1,10,1,.15,steel);
    box(bx+s*5.53,17.5+j*2.6,0,.18,.8,19,0x3b5f76);
+   nightLamp(bx,17.5+j*2.6,s*11.16,9.4,.82,.12,0xffd482);
+   nightLamp(bx+s*5.6,17.5+j*2.6,0,.12,.68,17.8,0xffcf78);
   }
  }
  box(bx,34.6,0,12.3,1.44,39.35,0x23465b);box(bx,35.9,0,12.9,.52,40,white);
+ nightLamp(bx,34.6,0,12.46,1.15,38.4,0xffe4a8);
+ nightLamp(bx,35.9,19.8,.65,.65,.65,0xff2b2b);nightGlow(bx,35.9,19.8,3.6,0xff3028);
+ nightLamp(bx,35.9,-19.8,.65,.65,.65,0x22f56b);nightGlow(bx,35.9,-19.8,3.6,0x22ff74);
+ nightLamp(bx,44.4,1,.75,.75,.75,0xffffff);nightGlow(bx,44.4,1,4.8,0xfff6dd);
+ nightLamp(-124,19.2,0,.7,.7,.7,0xfff6dd);nightGlow(-124,19.2,0,4.2,0xfff2c6);
+ for(const z of [-9,0,9]){nightLamp(bx-5.7,26.5,z,.32,.75,2.4,0xfff4d6);nightGlow(bx-5.8,26.5,z,4.8,0xffe8b6)}
+ nightPool(0,11.35,0,165,34,0xffe8b5);
  for(let z=-18;z<=18;z+=3)box(bx,34.7,z,12.42,1.5,.18,white);
  box(bx,40,1,.56,9,.55,white);
  for(let y=38;y<=43;y+=2)box(bx,y,1,.33,.18,45-y,white);
@@ -1351,11 +1559,22 @@ function sts(x,index,detail){
  }
  for(let s of [-1,1]){
   instance(6.5*s,84,9,.7,1,.7,0xff3e21,0,'lamp');
+  nightGlow(6.5*s,84.1,9,4.4,0xff4024);
   box(s*6,52.4,52,1.2,5,8,blue);
  }
  box(0,54.45,39,14,8.4,19,white);
  box(0,58.93,39,14.75,.63,19.44,blue);
  for(let z=32;z<47;z+=1.84)box(0,55,z,14.15,2.37,1.45,0x36566c);
+ nightLamp(0,55,39.2,14.3,1.8,14.2,0xffd785);
+ for(const zz of [-56,-34,-14,10,32,48]){
+  nightLamp(0,46.65,zz,10.8,.34,.75,0xeaf7ff);
+  if(zz===-56||zz===-14||zz===10||zz===48)nightGlow(0,46.4,zz,6.8,0xcbeeff);
+ }
+ for(const s of [-1,1])nightLamp(s*7.3,14.6,10.4,.42,.38,4.6,0xe2f5ff);
+ nightPool(0,12.48,10.4,16.5,7.8,0xd6f2ff);
+ nightLamp(0,24.15,40,12.4,.32,.72,0xfff0cc);
+ nightPool(0,.19,40,32,24,0xffe8b0);
+ nightPool(0,.19,14,28,22,0xdff3ff);
  box(0,45.25,54,14,4.8,7.8,steel);
  box(0,49.6,5.6,14,3.1,2.2,white);
  sign('青 岛 港',0,49.6,4.46,13.4,3.7,pi,'#125184');
@@ -1489,7 +1708,7 @@ function batchFleet(){
   car.position.set(0,0,0);car.rotation.set(0,0,0);car.updateMatrixWorld(true);
   for(const part of car.children){
    const {geometry,material}=part;
-   const key=(geometry===boxGeo?'body':geometry===cargoGeo?'cargo':geometry===cylinderGeo?'wheel':'contact');
+   const key=part.userData.batchKey||(geometry===boxGeo?'body':geometry===cargoGeo?'cargo':geometry===cylinderGeo?'wheel':'contact');
    if(!groups.has(key)){
     const mat=material.clone();mat.color.set(0xffffff);
     groups.set(key,{geometry,mat,parts:[]});
@@ -1498,10 +1717,11 @@ function batchFleet(){
   }
   scene.remove(car);
  }
- for(const {geometry,mat,parts} of groups.values()){
+ for(const [key,{geometry,mat,parts}] of groups.entries()){
   const fleet=new T.InstancedMesh(geometry,mat,parts.length);
   fleet.frustumCulled=false;fleet.instanceMatrix.setUsage(T.DynamicDrawUsage);
   parts.forEach(({color},i)=>fleet.setColorAt(i,color));
+  if(key==='beam'){fleet.visible=false;agvBeamMesh=fleet}
   const carMat=new T.Matrix4(),worldMat=new T.Matrix4();
   frameJobs.push(()=>{
    for(let i=0;i<parts.length;i++){
@@ -1532,10 +1752,15 @@ function vehicle(x,z,dir,loaded,cargoColor,manual=false){
   add(s*7.03,.63,0,.11,.37,2.75,black);
   add(s*7.06,1.18,0,.08,.41,1.43,0x153443);
   add(s*7.02,1.66,0,.08,.16,2.91,yellow);
-  for(const q of [-1,1])add(s*7.09,1.06,q*1.02,.14,.18,.4,s>0?0xfff8db:0xe44321);
+  for(const q of [-1,1]){
+   const lm=mesh(boxGeo,new T.MeshBasicMaterial({color:s>0?0xfff8db:0xff3524}),s*7.1,1.06,q*1.02,car);
+   lm.scale.set(.16,.2,.46);lm.userData.batchKey='lamp';
+  }
  }
  add(0,1.65,0,13.1,.25,2.86,steel);
- const lidar=mesh(cylinderGeo,new T.MeshLambertMaterial({color:0x38bdf8}),6.55,1.92,0,car);lidar.scale.set(.34,.24,.34);
+ const lidar=mesh(cylinderGeo,new T.MeshBasicMaterial({color:0x38bdf8}),6.55,1.92,0,car);lidar.scale.set(.34,.24,.34);lidar.userData.batchKey='lampCyl';
+ const beamQ=mesh(new T.PlaneGeometry(14.5,4.4),new T.MeshBasicMaterial({map:headBeamTex,color:0xfff4d0,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}),13.9,.18,0,car);
+ beamQ.rotation.x=-pi/2;beamQ.userData.batchKey='beam';
  for(let s of [-1,1])for(let j of [-5.5,-3.7,3.7,5.5]){
   const m=mesh(cylinderGeo,new T.MeshLambertMaterial({color:0x20262c}),j,.65,s*1.42,car);m.rotation.x=pi/2;m.scale.set(1.25,.43,1.25);
   const hub=mesh(cylinderGeo,new T.MeshLambertMaterial({color:0x8e979c}),j,.65,s*1.66,car);
@@ -1576,6 +1801,16 @@ function layout(){
   const x=a*spacing+19.5;
   cyl(x,15,94,.48,30,0x5d6b72);cyl(x,30,94,3.6,.41,steel);
   for(let s of [-1,1])box(x+s,29.5,94,1.18,.83,2,white);
+  for(let s of [-1,1])nightLamp(x+s,29.02,94,1.32,.44,2.16,0xfff3d4);
+  nightGlow(x,29.3,94,9.8,0xffe4a8);
+  nightPool(x,.19,94,68,58,0xffd78c);
+  nightPool(x,.19,122,42,36,0xffe5ae);
+ }
+ for(let x=-936;x<=936;x+=156){
+  cyl(x,14,419,.45,28,0x5d6b72);cyl(x,28,419,3.4,.38,steel);
+  for(let s of [-1,1]){box(x+s,27.5,419,1.1,.78,1.9,white);nightLamp(x+s,27.05,419,1.25,.42,2.05,0xfff2cf)}
+  nightGlow(x,27.3,419,9.2,0xffe3a4);
+  nightPool(x,.19,426,60,46,0xffdca0);
  }
  for(let a=-Math.floor((half-24)/spacing);a<=Math.floor((half-24)/spacing);a++){
   let x=a*spacing,num=String(a+30).padStart(2,'0');
@@ -1652,10 +1887,10 @@ function layout(){
  coords.forEach((x,i)=>sts(x,i,Math.abs(x)<260));
 }
 function buildSite(){
- prevCam.identity();seed=3341;L=region.length;frameJobs=[];scene=new T.Scene();batches=new Map();
+ prevCam.identity();seed=3341;L=region.length;frameJobs=[];scene=new T.Scene();batches=new Map();resetNightRegistry();
  corridorHooks.clear();yardCraneSpecs.length=0;berthTugs.length=0;
  maps={road:concrete(),city:windows(),cargo0:cargoMat(''),cargo1:cargoMat('PACIFIC'),cargo2:cargoMat('OCEAN'),lamp:glow};
- environment();layout();berthTugs.push(tug(-84,-57),tug(78,-57));flush();district();initOperations();initWeather();
+ environment();layout();berthTugs.push(tug(-84,-57),tug(78,-57));flush();district();initOperations();flushNightLights();initWeather();
 }
 
 function concrete(){
@@ -1687,7 +1922,15 @@ function windows(){
    c.fillStyle=pick(['#6a8394','#7691a4','#879da9','#657d8e']);c.fillRect(x,y,11,16);
   }
  });
- return new T.MeshLambertMaterial({map});
+ const emap=paint(256,512,(c,w,h)=>{
+  c.fillStyle='#000';c.fillRect(0,0,w,h);
+  for(let y=12;y<501;y+=25)for(let x=5;x<250;x+=16){
+   if(rnd()<.38){c.fillStyle=pick(['#ffd580','#ffbf66','#ffe8ad','#cde8ff','#ffca70']);c.fillRect(x,y,11,16)}
+  }
+ });
+ const mat=new T.MeshLambertMaterial({map,emissive:new T.Color(0xffffff),emissiveMap:emap,emissiveIntensity:0});
+ cityNightMats.push(mat);
+ return mat;
 }
 function tug(x,z){
  const old=batches,oldBin=binSize,parent=scene;binSize=220;scene=new T.Group();batches=new Map();const px=x,pz=z;x=z=0;
@@ -1708,6 +1951,14 @@ function tug(x,z){
  flush();scene.rotation.y=0;scene.position.set(px,0,pz);
  const g=scene;parent.add(g);scene=parent;batches=old;binSize=oldBin;
  originX=originZ=0;
+ const ng=new T.Group();ng.visible=false;g.add(ng);nightGroups.push(ng);
+ const addNL=(lx,ly,lz,w,h,d,col)=>{const m=mesh(boxGeo,new T.MeshBasicMaterial({color:col}),lx,ly,lz,ng);m.scale.set(w,h,d)};
+ addNL(1,3.48,0,5.8,.88,5.84,0xffdf96);
+ addNL(1,6.9,0,.38,.38,.38,0xffffff);
+ addNL(1,6.1,0,.32,.32,.32,0xfff3cc);
+ addNL(1,4.52,2.95,.34,.34,.34,0xff2b2b);
+ addNL(1,4.52,-2.95,.34,.34,.34,0x22f56b);
+ addNL(-2.4,2.35,0,.3,.4,1.6,0xfff2cc);
  return g;
 }
 
@@ -1810,6 +2061,8 @@ function city(){
  for(const [key,data,n] of [['position',pos,3],['uv',uvs,2],['color',col,3]])g.setAttribute(key,new T.Float32BufferAttribute(data,n));
  g.computeVertexNormals();const mat=maps.city.clone();
  mat.side=T.DoubleSide;mat.vertexColors=true;mat.map.wrapS=mat.map.wrapT=T.RepeatWrapping;
+ if(mat.emissiveMap)mat.emissiveMap.wrapS=mat.emissiveMap.wrapT=T.RepeatWrapping;
+ cityNightMats.push(mat);
  const buildings=mesh(g,mat);buildings.castShadow=buildings.receiveShadow=true;
  for(const [x,z,w,d,h,industry] of region.infill){
   if(industry){
@@ -1865,6 +2118,12 @@ function berth(x,z,x2,z2,depth,ships,south=false){
   slab(i,76,9,17,2.5,3.2,blue);slab(i,53,52,17,7.5,16,white);
   slab(i,57.1,52,17,1.2,16,blue);
   for(const v of [9,31])slab(i,19,v,16,2.5,3,blue);
+  nightLamp(...pos(i,78.1,9),1.4,1.2,1.4,0xff3b24,r);
+  nightGlow(...pos(i,78.4,9),5.2,0xff4028);
+  nightLamp(...pos(i,53,52),17.2,2.2,11,0xffd785,r);
+  for(const vv of [-30,12,38])nightLamp(...pos(i,46.2,vv),10.5,.45,1.2,0xe6f6ff,r);
+  nightGlow(...pos(i,46,12),7.2,0xcceeff);
+  nightPool(...pos(i,.24,35),36,28,0xffe8b0,r);
   const liveNorth=!south&&northCranes.length<8&&ships.some(su=>Math.abs(i-su)<88&&Math.abs(i-su-72)>16&&Math.abs(i-su-96)>12);
   if(liveNorth)northCranes.push({x,z,cs,sn,r,u:i});
   else{
@@ -1885,12 +2144,26 @@ function berth(x,z,x2,z2,depth,ships,south=false){
   for(const k of [-14,14])slab(u+k,9.6,t,2,19,8,blue);
   slab(u,20,t,31,2.6,10,blue);slab(u,23,t,10,3.6,8,white);
  }
+ for(let u=80;u<len-60;u+=210){
+  const [hx,hy,hz]=pos(u,15,86);
+  cyl(hx,15,hz,.52,30,0x5d6b72);cyl(hx,30,hz,3.6,.45,steel);
+  nightLamp(hx,29.1,hz,3.2,.5,2.1,0xfff3d4,r);
+  nightGlow(hx,29.4,hz,10.5,0xffe4a6);
+  nightPool(hx,.24,hz,66,54,0xffd990,r);
+ }
  for(const u of ships){
   const hull=pick([0x122c44,0x215359,0x174878]);
   slab(u,4,-24,218,16,41,hull);slab(u,-1.9,-24,220,3,42,red);
   for(let j=0;j<8;j++)slab(u-111-j*3,4,-24,3.3,16,41-j*j*.71,hull);
   slab(u+72,23,-24,15,22,24,white);slab(u+72,34,-24,16,4,39,white);slab(u+72,35,-24,16.1,1,39.3,steel);
   slab(u+96,19,-24,8,14,10,red);
+  nightLamp(...pos(u+72,23,-24),15.4,11,24.4,0xffd585,r);
+  nightLamp(...pos(u+72,35,-24),16.4,1.2,39.6,0xffe8b5,r);
+  nightLamp(...pos(u+72,41,-24),1,1,1,0xffffff,r);
+  nightGlow(...pos(u+72,41,-24),5.2,0xfff6dd);
+  nightLamp(...pos(u+72,36,-4.5),.8,.8,.8,0xff2b2b,r);
+  nightLamp(...pos(u+72,36,-43.5),.8,.8,.8,0x22f56b,r);
+  nightPool(...pos(u,12.4,-24),145,32,0xffe5ae,r);
   for(let j=-8;j<=7;j++)if(j!==5&&j!==6)for(let k=-6;k<=6;k++){
    const h=2.6*Math.floor(2+rnd()*4);slab(u+13*j,12+h/2,-24+k*2.9,12.1,h,2.64,pick(colors))
   }
@@ -2021,7 +2294,7 @@ function makeCorridorPaths(craneX,bx){
 }
 let corridorRuntimes=[],armgBoxMesh,opsCargoMesh,trainBoxMesh,trainCargoMesh;
 let dynamicBoxSlots=[],dynamicCargoSlots=[],armgUnits=[],northUnits=[],railCorridors=[],marineUnits=[];
-let roadVehBoxMesh,roadVehCargoMesh,roadVehBeaconMesh,workerMesh;
+let roadVehBoxMesh,roadVehCargoMesh,roadVehBeaconMesh,roadHeadBeamMesh,trainLampMesh,workerMesh;
 let roadVehicles=[],portWorkers=[];
 function allocBox(col){const id=dynamicBoxSlots.length;dynamicBoxSlots.push(new T.Color(col));return id}
 function allocCargo(col){const id=dynamicCargoSlots.length;dynamicCargoSlots.push(new T.Color(col));return id}
@@ -2203,6 +2476,16 @@ function buildFeederVessel(hullColor,deckSeed){
  }
  const sternWake=mesh(new T.PlaneGeometry(44,6.2),new T.MeshBasicMaterial({color:0xdaf4ff,transparent:true,opacity:.32,depthWrite:false}),-54,-2.83,0,g);
  sternWake.rotation.x=-pi/2;
+ const ng=new T.Group();ng.visible=false;g.add(ng);nightGroups.push(ng);
+ const addNL=(lx,ly,lz,w,h,d,col)=>{const m=mesh(boxGeo,new T.MeshBasicMaterial({color:col}),lx,ly,lz,ng);m.scale.set(w,h,d)};
+ addNL(-21.2,10.4,0,7.2,.85,13.2,0xffe4a6);
+ addNL(-22,6.8,5.8,6.6,1.1,.16,0xffd27a);
+ addNL(-22,6.8,-5.8,6.6,1.1,.16,0xffd27a);
+ addNL(-21.5,15.3,0,.65,.65,.65,0xffffff);
+ addNL(38.5,3.8,0,.6,.6,.6,0xfff6dd);
+ addNL(-21.5,10.5,6.7,.55,.55,.55,0xff2b2b);
+ addNL(-21.5,10.5,-6.7,.55,.55,.55,0x22f56b);
+ addNL(-33.4,3.5,0,.45,.45,.6,0xfff3cc);
  return g;
 }
 function initOperations(){
@@ -2277,23 +2560,24 @@ function initOperations(){
  scene.add(opsCargoMesh);
 
  // 4. Allocate Sea-Rail Intermodal Container Trains (batched in 2 dedicated InstancedMeshes)
- const tBoxes=[],tCargos=[];
+ const tBoxes=[],tCargos=[],tLamps=[];
  const addTBox=c=>{const id=tBoxes.length;tBoxes.push(new T.Color(c));return id};
  const addTCargo=c=>{const id=tCargos.length;tCargos.push(new T.Color(c));return id};
+ const addTLamp=c=>{const id=tLamps.length;tLamps.push(new T.Color(c));return id};
  // Mainline 6 periodic cohorts (each: 1 locomotive + 12 container flatcars)
  const mainCohorts=6,mainSpan=railPolyMain.total/mainCohorts;
  const mainPattern=Array.from({length:12},(_,k)=>colors[(k*3+1)%colors.length]);
  const mainTrains=[];
  for(let c=0;c<mainCohorts;c++){
-  const loco={body:addTBox(0x115892),cab:addTBox(0xe8eef2),stripe:addTBox(yellow),bogie:addTBox(0x252a30)};
+  const loco={body:addTBox(0x115892),cab:addTBox(0xe8eef2),stripe:addTBox(yellow),bogie:addTBox(0x252a30),head:addTLamp(0xfff6cc),win:addTLamp(0xffdf96)};
   const cars=mainPattern.map(col=>({bed:addTBox(0x33383d),cargo:addTCargo(col)}));
   mainTrains.push({baseS:c*mainSpan,loco,cars});
  }
  // Port dockside push-pull shuttle train (lead loco + 10 container flatcars + tail loco)
  const shuttleCars=Array.from({length:10},(_,k)=>({bed:addTBox(0x33383d),cargo:addTCargo(colors[(k*5+4)%colors.length])}));
  const shuttleTrain={
-  locoA:{body:addTBox(0x0e6b8c),cab:addTBox(0xe8eef2),stripe:addTBox(yellow),bogie:addTBox(0x252a30)},
-  locoB:{body:addTBox(0x0e6b8c),cab:addTBox(0xe8eef2),stripe:addTBox(yellow),bogie:addTBox(0x252a30)},
+  locoA:{body:addTBox(0x0e6b8c),cab:addTBox(0xe8eef2),stripe:addTBox(yellow),bogie:addTBox(0x252a30),head:addTLamp(0xfff6cc),win:addTLamp(0xffdf96)},
+  locoB:{body:addTBox(0x0e6b8c),cab:addTBox(0xe8eef2),stripe:addTBox(yellow),bogie:addTBox(0x252a30),head:addTLamp(0xfff6cc),win:addTLamp(0xffdf96)},
   cars:shuttleCars
  };
  trainBoxMesh=new T.InstancedMesh(boxGeo,basic.clone(),tBoxes.length);
@@ -2310,6 +2594,12 @@ function initOperations(){
  tCargos.forEach((c,i)=>trainCargoMesh.setColorAt(i,c));
  scene.add(trainCargoMesh);
 
+ trainLampMesh=new T.InstancedMesh(boxGeo,new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}),Math.max(1,tLamps.length));
+ trainLampMesh.visible=false;trainLampMesh.frustumCulled=false;
+ trainLampMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+ tLamps.forEach((c,i)=>trainLampMesh.setColorAt(i,c));
+ scene.add(trainLampMesh);
+
  railCorridors.push({railPolyMain,mainTrains,railPolyShuttle,shuttleTrain,railGantries});
 
  // 5. Harbor Channel Marine Vessels (2 sister feeder ships on outer/central fairway loop + 1 patrol tug on inner basin)
@@ -2324,10 +2614,11 @@ function initOperations(){
  marineUnits.push({feederLoop,feeders:[feederA,feederB],tugLoop,patrolTug});
 
  // 6. Port & Perimeter Vehicles (Patrol Pickups, Service Vans, External Container Trucks, Commuter Buses, Cars, Reach Stackers)
- const vBoxes=[],vCargos=[],vBeacons=[];
+ const vBoxes=[],vCargos=[],vBeacons=[],vBeams=[];
  const addVBox=c=>{const id=vBoxes.length;vBoxes.push(new T.Color(c));return id};
  const addVCargo=c=>{const id=vCargos.length;vCargos.push(new T.Color(c));return id};
  const addVBeacon=c=>{const id=vBeacons.length;vBeacons.push(new T.Color(c));return id};
+ const addVBeam=c=>{const id=vBeams.length;vBeams.push(new T.Color(c));return id};
  const cabColors=[0xf4f7fa,0x1d6ea8,0xc23b2b,0xd8e0e6,0x255b7a,0xe6a119];
  const carColors=[0xe8edf2,0x334155,0x1e4e79,0x94a3b8,0x7f1d1d,0x1f2937,0x2d6a6a,0xd6d3cb];
  const allocVehicle=(kind,poly,baseS,span,bodyCol,loaded=false,cargoCol=0,beacon=false,staticPose=null)=>{
@@ -2343,6 +2634,8 @@ function initOperations(){
    }
    if(loaded)v.cargoId=addVCargo(cargoCol);
    v.headId=addVBeacon(0xfff6cf);
+   v.tailId=addVBeacon(0xff2c20);
+   if(!staticPose)v.beamId=addVBeam(0xfff1c4);
   }else if(kind==='pickup'){
    P(0,.88,0,5.2,.82,1.95,bodyCol);
    P(.55,1.56,0,2.15,.72,1.78,bodyCol);
@@ -2353,6 +2646,8 @@ function initOperations(){
    }
    v.beaconId=addVBeacon(0xffae00);
    v.headId=addVBeacon(0xfff6cf);
+   v.tailId=addVBeacon(0xff2c20);
+   if(!staticPose)v.beamId=addVBeam(0xfff4d0);
   }else if(kind==='van'){
    P(0,1.18,0,5.7,1.68,2.08,bodyCol);
    P(0,1.08,0,5.76,.26,2.12,0x0e7490);
@@ -2362,6 +2657,8 @@ function initOperations(){
    }
    v.beaconId=addVBeacon(0xffae00);
    v.headId=addVBeacon(0xfff6cf);
+   v.tailId=addVBeacon(0xff2c20);
+   if(!staticPose)v.beamId=addVBeam(0xfff4d0);
   }else if(kind==='bus'){
    P(0,1.68,0,11.2,2.45,2.52,bodyCol);
    P(0,2.08,0,10.5,.92,2.58,0x1a3345);
@@ -2370,6 +2667,8 @@ function initOperations(){
     P(wx,.52,1.24,1.0,1.0,.32,0x1a1e23);P(wx,.52,-1.24,1.0,1.0,.32,0x1a1e23);
    }
    v.headId=addVBeacon(0xfff6cf);
+   v.tailId=addVBeacon(0xff2c20);
+   if(!staticPose)v.beamId=addVBeam(0xfff3cc);
   }else if(kind==='car'){
    P(0,.68,0,4.55,.68,1.82,bodyCol);
    P(-.18,1.22,0,2.25,.56,1.58,bodyCol);
@@ -2377,6 +2676,9 @@ function initOperations(){
    for(const wx of [1.4,-1.4]){
     P(wx,.36,.9,.68,.68,.24,0x1a1e23);P(wx,.36,-.9,.68,.68,.24,0x1a1e23);
    }
+   v.headId=addVBeacon(0xfff6cf);
+   v.tailId=addVBeacon(0xff2c20);
+   if(!staticPose)v.beamId=addVBeam(0xfff4d0);
   }else if(kind==='reach'){
    P(-1.2,1.45,0,7.4,1.7,3.6,0xeab308);
    P(-3.6,2.15,0,2.5,2.0,3.5,0xc23b2b);
@@ -2386,6 +2688,7 @@ function initOperations(){
    }
    v.boomId=addVBox(0xeab308);
    v.spreaderId=addVBox(0x334155);
+   v.headId=addVBeacon(0xfff5c8);
   }
   roadVehicles.push(v);
  };
@@ -2505,6 +2808,12 @@ function initOperations(){
  vBeacons.forEach((c,i)=>roadVehBeaconMesh.setColorAt(i,c));
  scene.add(roadVehBeaconMesh);
 
+ roadHeadBeamMesh=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:headBeamTex,color:0xffffff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}),Math.max(1,vBeams.length));
+ roadHeadBeamMesh.visible=false;roadHeadBeamMesh.frustumCulled=false;
+ roadHeadBeamMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+ vBeams.forEach((c,i)=>roadHeadBeamMesh.setColorAt(i,c));
+ scene.add(roadHeadBeamMesh);
+
  // 7. Port Personnel (Mooring/Liaison Crew, Crane Engineers, Ship Deck Crew, Landside Dispatchers, North Quay & Rail Staff)
  const wCols=[];
  const addW=c=>{const id=wCols.length;wCols.push(new T.Color(c));return id};
@@ -2573,6 +2882,12 @@ function poseLocomotive(loco,poly,s,flip=false){
  setTrainBox(loco.body,x,2.15,z,15.8,2.2,3.02,r);
  setTrainBox(loco.stripe,x,1.35,z,16.1,.34,3.08,r);
  setTrainBox(loco.cab,x+cs*4.2,2.75,z+sn*4.2,3.8,2.75,2.98,r);
+ if(trainLampMesh&&loco.head!==undefined){
+  opsDummy.position.set(x+cs*8.0,1.65,z+sn*8.0);opsDummy.rotation.set(0,r,0);opsDummy.scale.set(.26,.48,1.9);
+  opsDummy.updateMatrix();trainLampMesh.setMatrixAt(loco.head,opsDummy.matrix);
+  opsDummy.position.set(x+cs*4.2,3.15,z+sn*4.2);opsDummy.rotation.set(0,r,0);opsDummy.scale.set(3.9,.75,3.1);
+  opsDummy.updateMatrix();trainLampMesh.setMatrixAt(loco.win,opsDummy.matrix);
+ }
 }
 function evaluateCorridor(rt,uGlobal,t){
  const u=((uGlobal+rt.cor.phase)%1+1)%1;
@@ -2842,6 +3157,7 @@ function evaluatePortLoop(u,t){
  }
  trainBoxMesh.instanceMatrix.needsUpdate=true;
  trainCargoMesh.instanceMatrix.needsUpdate=true;
+ if(trainLampMesh)trainLampMesh.instanceMatrix.needsUpdate=true;
 
  // 6. Qianwan Harbor Channel Feeder Vessels & Patrol Tugboat
  const waveScale=typeof W==='object'&&W.mode==='live'&&W.waveHeight!==null?Math.max(.55,Math.min(2.6,W.waveHeight/.45)):1;
@@ -2890,9 +3206,26 @@ function evaluatePortLoop(u,t){
     place(roadVehBeaconMesh,v.beaconId,bx,by,0,.46*flash,.22*flash,.86*flash);
    }
    if(v.headId!==undefined){
-    const hx=v.kind==='truck'?7.54:v.kind==='bus'?5.64:v.kind==='van'?2.88:2.64;
-    const hy=v.kind==='truck'?.96:v.kind==='bus'?.88:.76;
-    place(roadVehBeaconMesh,v.headId,hx,hy,0,.1,.22,1.65);
+    const hx=v.kind==='truck'?7.54:v.kind==='bus'?5.64:v.kind==='van'?2.88:v.kind==='car'?2.31:v.kind==='reach'?2.55:2.64;
+    const hy=v.kind==='truck'?.96:v.kind==='bus'?.88:v.kind==='car'?.66:v.kind==='reach'?1.85:.76;
+    const hw=v.kind==='car'?1.42:v.kind==='reach'?2.4:1.68;
+    place(roadVehBeaconMesh,v.headId,hx,hy,0,.14,.24,hw);
+   }
+   if(v.tailId!==undefined){
+    const tx=v.kind==='truck'?-7.54:v.kind==='bus'?-5.64:v.kind==='van'?-2.88:v.kind==='car'?-2.31:-2.64;
+    const ty=v.kind==='truck'?.92:v.kind==='bus'?.92:v.kind==='car'?.66:.82;
+    const tw=v.kind==='car'?1.4:1.68;
+    place(roadVehBeaconMesh,v.tailId,tx,ty,0,.14,.24,tw);
+   }
+   if(v.beamId!==undefined&&roadHeadBeamMesh){
+    const bLen=v.kind==='truck'||v.kind==='bus'?13.5:10.5;
+    const bx=(v.kind==='truck'?7.6:v.kind==='bus'?5.7:v.kind==='van'?3.0:v.kind==='car'?2.4:2.7)+bLen*.5;
+    const bw=v.kind==='truck'||v.kind==='bus'?4.4:3.4;
+    opsDummy.position.set(vx+bx*cs,0.22,vz+bx*sn);
+    opsDummy.rotation.set(-pi/2,vr,0,'YXZ');
+    opsDummy.scale.set(bLen,bw,1);
+    opsDummy.updateMatrix();
+    roadHeadBeamMesh.setMatrixAt(v.beamId,opsDummy.matrix);
    }
    if(v.boomId!==undefined){
     const lift=.5-.5*Math.cos(u*pi*4);
@@ -2903,6 +3236,7 @@ function evaluatePortLoop(u,t){
   roadVehBoxMesh.instanceMatrix.needsUpdate=true;
   if(roadVehCargoMesh.count)roadVehCargoMesh.instanceMatrix.needsUpdate=true;
   if(roadVehBeaconMesh.count)roadVehBeaconMesh.instanceMatrix.needsUpdate=true;
+  if(roadHeadBeamMesh&&roadHeadBeamMesh.count)roadHeadBeamMesh.instanceMatrix.needsUpdate=true;
  }
 
  // 8. Port Personnel (harmonic 120s patrol walks & signaling/inspection poses)
@@ -3011,7 +3345,10 @@ const icons={
  road:'M2 20L8 4h8l6 16M12 5v3m0 4v2m0 4v3',
  mouse:'M6 9a6 6 0 0 1 12 0v6a6 6 0 0 1-12 0zM12 7v3',
  wind:'M3 8h10.5a2.4 2.4 0 1 0-2.3-3M2 12h15.5a2.4 2.4 0 1 1-2.3 3M4 16h8.5a2.2 2.2 0 1 1-2.1 2.8',
- loop:'M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4m14-1v2a4 4 0 0 1-4 4H3'
+ loop:'M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4m14-1v2a4 4 0 0 1-4 4H3',
+ sun:'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4',
+ sunset:'M3 17h18M7 17a5 5 0 0 1 10 0M12 4v4M5.6 10.6l2.1 2.1M18.4 10.6l-2.1 2.1M6 21h12',
+ moon:'M20 14.5A8.5 8.5 0 1 1 9.5 4 6.6 6.6 0 0 0 20 14.5z'
 };
 function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[name]+'"/></svg>'}
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
@@ -3060,7 +3397,9 @@ function jump(i,smooth=true){
  }else{anim=null;camera.position.copy(p);heading=h;pitch=tilt}
 }
 spots.slice(0,6).forEach(([name,key],i)=>{
- const b=document.createElement('button');b.innerHTML='<i>'+icon(key)+'</i>'+name;b.title=name+' · '+(i+1);b.onclick=()=>jump(i);$('spots').append(b)
+ const b=document.createElement('button');b.innerHTML='<i>'+icon(key)+'</i>'+name;b.title=name+' · '+(i+1);
+ if(i===2||i===4)b.classList.add('opt-spot');
+ b.onclick=()=>jump(i);$('spots').append(b)
 });
 function resize(){
  let w=innerWidth,h=innerHeight;
@@ -3097,6 +3436,7 @@ addEventListener('keydown',e=>{
  if(k==='m'&&!paired&&!e.repeat)return toggleMeteo();
  if((k==='l'||k==='c')&&!paired&&!e.repeat)return toggleCycle();
  if(k==='f'&&!paired&&!e.repeat)return toggleFollow();
+ if(k==='n'&&!paired&&!e.repeat)return cycleLightMode();
  if(/^[1-9]$/.test(k)&&!e.repeat)return jump(+k-1);
  if(!['w','a','s','d','e','q','shift'].includes(k))return;
  e.preventDefault();if(k!='shift'){manual();if(!keys.has(k))pendingKeys.add(k)}keys.add(k);hold();
@@ -3157,7 +3497,34 @@ function toggleMeteo(force){
 function toggleCycle(force){
  const open=typeof force==='boolean'?force:$('cycle').classList.contains('mini');
  $('cycle').classList.toggle('mini',!open);
+ $('cycleBtn').classList.toggle('on',open);
+ $('cycleBtn').setAttribute('aria-expanded',open);
  if(open&&(innerWidth<=920||innerHeight<=560)&&!$('meteo').classList.contains('mini'))toggleMeteo(false);
+}
+function syncLightUI(){
+ const lb=$('lightBtn');
+ const ic=LGT.nightAmt>.55?'moon':LGT.duskAmt>.35?'sunset':'sun';
+ const txt=LGT.mode==='auto'?'实时':LGT.mode==='day'?'白天':LGT.mode==='dusk'?'黄昏':LGT.mode==='night'?'夜晚':LGT.label;
+ lb.innerHTML='<i>'+icon(ic)+'</i><span>'+txt+'</span>';
+ lb.classList.toggle('dusk',LGT.duskAmt>.35&&LGT.nightAmt<=.55);
+ lb.classList.toggle('night',LGT.nightAmt>.55);
+ lb.title='昼夜光照（'+fmtHour(LGT.hour)+' '+LGT.label+'）· N';
+ document.querySelectorAll('[data-lm]').forEach(b=>b.classList.toggle('active',b.dataset.lm===LGT.mode));
+ $('mLightTime').textContent=fmtHour(LGT.hour)+' '+LGT.label+(LGT.mode==='auto'?' · 实时':'');
+ const sh=$('sHour');
+ if(document.activeElement!==sh)sh.value=(Math.round(LGT.hour*4)/4)%24;
+ const lt=$('mLampTag');
+ const on=LGT.lampAmt>.05;
+ lt.textContent=on?(LGT.lampAmt>.8?'灯光全开':'灯光渐亮'):'日间';
+ lt.classList.toggle('on',on);
+}
+const lightCycleOrder=['auto','day','dusk','night'];
+function cycleLightMode(){
+ const idx=lightCycleOrder.indexOf(LGT.mode);
+ const next=lightCycleOrder[(idx+1)%lightCycleOrder.length];
+ setLightMode(next);
+ const note=next==='auto'?('实时天色（'+fmtHour(LGT.hour)+' '+LGT.label+'）'):next==='day'?'白天光照':next==='dusk'?'黄昏余晖与港区初亮灯光':'夜晚光照与全港灯光照明';
+ message('昼夜光照 · '+note);
 }
 function fmtClock(sec){
  const s=Math.floor(Math.max(0,sec))%LOOP_PERIOD;
@@ -3300,6 +3667,10 @@ weatherStations.forEach((st,i)=>{
  b.innerHTML='<b>'+st.code+'</b>'+shortSt[i];b.onclick=()=>jumpStation(i);$('mStations').append(b);
 });
 $('meteoBtn').onclick=()=>toggleMeteo();
+$('cycleBtn').onclick=()=>toggleCycle();
+$('lightBtn').onclick=()=>cycleLightMode();
+document.querySelectorAll('[data-lm]').forEach(b=>{b.onclick=()=>setLightMode(b.dataset.lm)});
+$('sHour').oninput=e=>setLightMode('custom',+e.target.value);
 $('meteoFold').onclick=()=>toggleMeteo();
 $('meteoExpand').onclick=()=>{if($('meteo').classList.contains('mini'))toggleMeteo(true)};
 $('mLiveBtn').onclick=()=>{
@@ -3319,17 +3690,6 @@ $('mLiveSlider').oninput=e=>{
  const idx=+e.target.value;
  if(W.liveSeries[idx])applyLiveRecord(W.liveSeries[idx],idx);
 };
-$('mImportBtn').onclick=()=>$('mFile').click();
-$('mFile').onchange=e=>{
- const f=e.target.files&&e.target.files[0];if(!f)return;
- const rd=new FileReader();
- rd.onload=()=>{
-  const res=importWeatherFile(rd.result,f.name);
-  message(res.ok?('已导入 '+res.count+' 条真实气象记录 · 拖动时间轴可回放'):('导入失败 · '+res.msg));
- };
- rd.readAsText(f,'utf-8');
- e.target.value='';
-};
 for(const [id,fn] of [
  ['sWind',v=>{W.wind10=+v}],
  ['sDir',v=>{W.windDir=+v}],
@@ -3342,6 +3702,7 @@ $('tWind').onclick=()=>{W.showWind=!W.showWind;syncMeteoControls();if(!$('ports'
 $('tStation').onclick=()=>{W.showStations=!W.showStations;syncMeteoControls();if(!$('ports').hidden)chart()};
 toggleMeteo(innerWidth>860&&innerHeight>600);
 syncMeteoControls();
+syncLightUI();
 LOOP_STAGES.forEach((st,i)=>{
  const b=document.createElement('button');b.type='button';b.dataset.stg=i;
  b.textContent=st[2].slice(0,1);b.title=st[2]+' · '+st[3];
@@ -3397,18 +3758,24 @@ function panel(title,body){
 }
 $('close').onclick=()=>$('panel').close();
 $('panel').onclick=e=>{if(e.target===$('panel')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
-$('help').onclick=()=>panel('漫游操作',`<h3>移动和转向</h3><p>按住左下角方向键移动。电脑可用 <kbd>W A S D</kbd> 或方向键，按住 <kbd>Shift</kbd> 加速。按住鼠标左键拖动转向。</p><p>手机用左手控制方向，右手在屏幕右侧滑动转向，两手可以同时操作。</p><h3>调整高度</h3><p>右下角 ＋ / − 或 <kbd>E</kbd> / <kbd>Q</kbd> 升降。鼠标滚轮也可以调整高度。高度以码头地面为零点。</p><h3>快速定位</h3><p>点底部视角或按 <kbd>1</kbd> 至 <kbd>6</kbd>。自由飞行允许穿过模型，迷路时点「全景」复位。点「全港」或按 7 查看港池，按 8、9 直达北岸和铁路。点左上角「青岛港」展开地图，点图上任意位置即可飞往该处。</p><h3>全港闭环作业循环</h3><p>右侧「全港作业循环」面板或快捷键 <kbd>L</kbd> 可控制 120 秒首尾无缝衔接的全港运转周期。点 <kbd>①</kbd> 至 <kbd>⑦</kbd> 或拖动进度条可随时检视卸船提箱、中转台扭锁拆装、门架小车装卸 AGV、箱区轨道吊归垛以及周期复位，支持暂停与倍速调节。按 <kbd>F</kbd> 或点「一镜跟拍」可全程跟随 QC 10 与 A 30 之间的双箱闭环流转，也可直达扭锁台、箱区接驳、海铁班列与港池航船机位。</p><h3>真实气象与手动模拟</h3><p>点右上角「微气象」或按 <kbd>M</kbd> 展开面板。点「真实实况」可联网拉取青岛前湾（36.01°N, 120.22°E）的实时气象与近海浪高观测，并支持回放过去 24 小时逐时实况或点「导入」加载本地 JSON/CSV 实测记录，直接驱动天空云量、海雾、雨雪、海浪和吊具受风响应。点「手动模拟」或直接调节工况按钮与滑条，即可切换至手动仿真模式。</p>`);
+function openHelp(){
+ panel('漫游操作',`<h3>移动和转向</h3><p>按住左下角方向键移动。电脑可用 <kbd>W A S D</kbd> 或方向键，按住 <kbd>Shift</kbd> 加速，按住鼠标左键拖动转向。</p><p>手机用左手控制方向，右手在屏幕右侧滑动转向，两手可以同时操作。</p><h3>调整高度</h3><p>右下角 ＋ / − 或 <kbd>E</kbd> / <kbd>Q</kbd> 升降，鼠标滚轮也可调整高度。高度以码头地面为零点。</p><h3>快速定位</h3><p>点底部视角或按 <kbd>1</kbd> 至 <kbd>6</kbd>。自由飞行允许穿过模型，点「全景」可复位。点左上角「青岛港」展开小地图与分区列表，点图上任意位置即可飞往该处。</p><h3>昼夜光照与港区夜景</h3><p>点右上角天色按钮或按 <kbd>N</kbd> 可在实时、白天、黄昏和夜晚之间一键切换，也可在微气象面板拖动时刻滑条连续观察日出日落。实时模式跟随青岛当地时间，回放 24 小时真实气象时同步联动对应时刻。进入黄昏和夜晚后，堆场高杆灯、岸桥作业灯、车灯、船灯与周边建筑灯光会自动点亮。</p><h3>全港闭环作业循环</h3><p>点右上角循环按钮或按 <kbd>L</kbd> 可控制 120 秒首尾衔接的全港运转周期。按 <kbd>F</kbd> 或点「一镜跟拍」可跟随 QC 10 与 A 30 之间的双箱闭环流转。</p><h3>真实气象与手动模拟</h3><p>点右上角微气象按钮或按 <kbd>M</kbd> 展开面板。点「真实实况」可联网拉取青岛前湾实时气象与海况，并回放过去 24 小时逐时序列，也可切回「手动模拟」调节风速、风向、海雾与降雨。</p>`);
+}
+$('help').onclick=openHelp;
+$('mHelp').onclick=()=>{menu(false);openHelp()};
 const link=(url,name)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+'</a>';
-$('info').onclick=()=>{
+function openInfo(){
  panel('青岛港 · 前湾港区',`
  <p>场景从南岸自动化码头延伸到前湾港池两岸、铁路、物流区和周边城区。地图覆盖约 10.8 × 9.2 公里，边缘淡出。青岛港其他分散港区未纳入。</p>
  <p>${link('https://www.google.com/maps/@36.011,120.218,13z/data=!3m1!1e3','Google 地图 · 卫星视图 ↗')}　${link('https://www.openstreetmap.org/#map=13/36.011/120.218','OpenStreetMap ↗')}</p>
  <h3>哪些来自地图</h3><p>岸线、道路、铁路和 ${region.houses.length.toLocaleString()} 个建筑轮廓来自 OpenStreetMap，其中 ${region.heightTags} 个带有高度或层数。其余楼高按类型估算，部分住宅和仓库按用地补建。林地起伏参考平滑后的高程数据，作业场地简化为平面。</p>
  <h3>全港首尾闭环作业、人员与车流</h3><p>场景以 120 秒归一化周期驱动全港多环节协同运转。南岸七条双小车岸桥作业线同步执行卸船与装船双循环接力，12.4 米中转台两端扭锁机械臂自动伸展拆装船用扭锁，闭环 AGV 往返桥下与箱区端头泊位并配合自动化轨道吊出入垛。港区同时配置了带警示灯的桥下巡检皮卡与运维工程车、南侧陆向交接区及疏港干道外集卡、通勤班车、社会小车与正面吊，以及在泊位系泊边线、岸桥维护梯口、船舶甲板、陆向卡口、北岸码头与海铁站台巡查指挥的穿反光背心作业人员（避开南岸无人 AGV 隔离车道）。所有车辆人员轨迹与动作均为运动学示意，未接入码头实时调度或船舶自动识别数据。</p>
- <h3>真实气象驱动与微气象耦合</h3><p>微气象模块支持「真实实况」与「手动模拟」双模式切换。实况模式通过 ${link('https://open-meteo.com/','Open-Meteo 气象与海洋接口')}实时获取青岛前湾（36.011°N, 120.218°E）气温、湿度、风速风向阵风、云量、能见度、降水降雪、气压及有效浪高与 24 小时逐时序列，也支持导入本地 JSON 或 CSV 气象站实测文件，将其作为背景场锚定到港池狭管、高度风切变、箱区街谷与低空海雾三维空间模型中驱动画面渲染与吊具、AGV、传感视距评估。离线环境下自动回退至内嵌青岛前湾实测快照，随时可切回手动模式自由调节模拟工况。</p>
+ <h3>昼夜光照、真实气象与微气象耦合</h3><p>光照系统支持按青岛当地时间自动演进，并在回放 24 小时实况气象时自动同步对应时刻，也支持手动切换白天、黄昏、夜晚或拖动时刻滑条。黄昏与夜晚阶段会自动开启南北岸高杆灯、岸桥大臂与中转台作业灯、AGV 与外集卡等车灯光束、靠泊与航道船舶航行灯及周边城区建筑夜灯。微气象模块通过 ${link('https://open-meteo.com/','Open-Meteo 气象与海洋接口')}实时获取青岛前湾（36.011°N, 120.218°E）气温、湿度、风速风向阵风、云量、能见度、降水降雪、气压及有效浪高与 24 小时逐时序列，离线时自动回退至内嵌青岛前湾实测快照，随时可切回手动模式自由调节模拟工况。</p>
  <p>${link('https://doi.org/10.3390/su14063419','设备配置 · 表 1')}　${link('https://doi.org/10.3390/jmse10091187','双小车交接流程')}</p>
  <p>© ${link('https://www.openstreetmap.org/copyright','OpenStreetMap contributors · ODbL')} · ${link('https://download.geofabrik.de/asia/china/shandong.html','Geofabrik 山东')}<br>${link('https://registry.opendata.aws/terrain-tiles/','Terrain Tiles · Mapzen / AWS')} · ${link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','高程来源与署名')}</p>`);
-};
+}
+$('info').onclick=openInfo;
+$('mInfo').onclick=()=>{menu(false);openInfo()};
 let tipTimer;
 function message(text){
  clearTimeout(tipTimer);$('tip').innerHTML='<i>'+icon('mouse')+'</i>'+text;$('tip').classList.remove('hide');
@@ -3434,10 +3801,12 @@ function showPair(i){
  img.referrerPolicy='no-referrer';img.src=q.photo;
  camera.position.set(...q.from);
  const d=V(...q.to).sub(camera.position);heading=Math.atan2(d.x,-d.z);pitch=Math.atan2(d.y,Math.hypot(d.x,d.z));setSpot(-1);
+ stepWeather(0,activeTime);
 }
 function leaveCompare(stay){
  paired=false;$('duo').hidden=true;document.body.classList.remove('split');resize();resetInput();
- if(!stay)jump(0,false)
+ if(!stay)jump(0,false);
+ stepWeather(0,activeTime);syncLightUI();
 }
 $('compare').onclick=()=>showPair(0);$('enter').onclick=()=>leaveCompare(true);$('exitCompare').onclick=()=>leaveCompare(false);
 addEventListener('resize',resize);resize();buildSite();
@@ -3454,7 +3823,11 @@ function followLink(){
  else if(hash==='live'||hash==='real'){fetchLiveWeather()}
  else if(!bootLiveDone&&/^https?:$/.test(location.protocol)){bootLiveDone=true;fetchLiveWeather()}
  bootLiveDone=true;
- if(['weather','meteo','fog','wind','rain','live','real','manual'].includes(hash))toggleMeteo(true);
+ if(hash==='day')setLightMode('day');
+ else if(hash==='dusk'||hash==='sunset')setLightMode('dusk');
+ else if(hash==='night')setLightMode('night');
+ else if(hash==='realtime'||hash==='auto')setLightMode('auto');
+ if(['weather','meteo','fog','wind','rain','live','real','manual','light'].includes(hash))toggleMeteo(true);
  if(['loop','ops','follow','twistlock','agv','harbor'].includes(hash))toggleCycle(true);
  if(hash==='twistlock')jumpOpsView(0,false);
  else if(hash==='agv')jumpOpsView(1,false);
@@ -3470,7 +3843,9 @@ function followLink(){
   setSpot(-1);$('sub').textContent='前湾港区 · 桥下巡检车与系泊作业员';
  }
  if(hash==='compare')showPair(0);
+ stepWeather(0,activeTime);
  updateMeteoUI(activeTime,evaluateOperations(activeTime));
+ syncLightUI();
  updateCycleUI();
 }
 addEventListener('hashchange',followLink);followLink();
